@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-collector-agent
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: otel-collector-agent
+    component: agent
+spec:
+  selector:
+    matchLabels:
+      app: otel-collector-agent
+  template:
+    metadata:
+      labels:
+        app: otel-collector-agent
+        component: agent
+    spec:
+      serviceAccountName: otel-collector
+      containers:
+      - name: otel-collector
+        image: {{ .Values.otelAgent.image }}
+        args:
+          - --config=/etc/otel-collector-config/config.yaml
+        ports:
+        - name: otlp-grpc
+          containerPort: 4317
+          protocol: TCP
+        - name: otlp-http
+          containerPort: 4318
+          protocol: TCP
+        - name: metrics
+          containerPort: 8888
+          protocol: TCP
+        env:
+        - name: GOMEMLIMIT
+          value: "400MiB"
+        resources:
+          limits:
+            cpu: {{ .Values.otelAgent.resources.limits.cpu }}
+            memory: {{ .Values.otelAgent.resources.limits.memory }}
+          requests:
+            cpu: {{ .Values.otelAgent.resources.requests.cpu }}
+            memory: {{ .Values.otelAgent.resources.requests.memory }}
+        volumeMounts:
+        - name: otel-collector-config-vol
+          mountPath: /etc/otel-collector-config
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 13133
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 13133
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: otel-collector-config-vol
+        configMap:
+          name: otel-agent-config
+      tolerations:
+      - key: node-role.kubernetes.io/master
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/control-plane
+        effect: NoSchedule
+      hostNetwork: false
+      dnsPolicy: ClusterFirst

@@ -1,0 +1,109 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-gateway-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: otel-collector-gateway
+data:
+  config.yaml: |-
+    extensions:
+      health_check:
+        endpoint: 0.0.0.0:13133
+      {{- if .Values.authentication.enabled }}
+      basicauth/server:
+        htpasswd:
+          inline: |
+            {{- range $index, $token := .Values.authentication.tokens }}
+            {{- if eq $index 0 }}
+            platform-api:{{ $token }}
+            {{- else if eq $index 1 }}
+            service-a:{{ $token }}
+            {{- else if eq $index 2 }}
+            service-b:{{ $token }}
+            {{- else if eq $index 3 }}
+            admin:{{ $token }}
+            {{- else }}
+            user-{{ $index }}:{{ $token }}
+            {{- end }}
+            {{- end }}
+      {{- end }}
+
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 0.0.0.0:4317
+            {{- if .Values.authentication.enabled }}
+            auth:
+              authenticator: basicauth/server
+            {{- end }}
+          http:
+            endpoint: 0.0.0.0:4318
+            {{- if .Values.authentication.enabled }}
+            auth:
+              authenticator: basicauth/server
+            {{- end }}
+
+    processors:
+      batch:
+        timeout: 1s
+        send_batch_size: 1024
+      
+      memory_limiter:
+        check_interval: 1s
+        limit_mib: 1024
+      
+      # Metric filtering - UPDATED DYNAMICALLY BY PLATFORM-API SYNCER
+      # The syncer reads approved metrics from the database and updates this section
+      filter:
+        metrics:
+          include:
+            match_type: strict
+            metric_names:
+              # Placeholder - will be replaced by syncer with approved metric names
+              # Example: ["platform_cpu_usage", "platform_gpu_usage"]
+            {{- if .Values.filterRules.include_patterns }}
+            {{- range .Values.filterRules.include_patterns }}
+              - {{ . | quote }}
+            {{- end }}
+            {{- else }}
+              # No metrics approved yet - syncer will populate this
+              - "^otelcol_.*"  # Always allow OTel internal metrics
+            {{- end }}
+          
+          # Exclude debug/test metrics
+          exclude:
+            match_type: regexp
+            metric_names:
+            {{- range .Values.filterRules.exclude_patterns }}
+              - {{ . | quote }}
+            {{- end }}
+
+    exporters:
+      prometheus:
+        endpoint: "0.0.0.0:9464"
+        # namespace removed to preserve original metric names
+        const_labels:
+          platform: "custom-metrics-infra"
+      
+      logging:
+        loglevel: debug
+
+    service:
+      extensions:
+        - health_check
+        {{- if .Values.authentication.enabled }}
+        - basicauth/server
+        {{- end }}
+      pipelines:
+        metrics:
+          receivers: [otlp]
+          processors: [memory_limiter, filter, batch]
+          exporters: [prometheus, logging]
+      
+      telemetry:
+        logs:
+          level: "info"
+        metrics:
+          address: 0.0.0.0:8888

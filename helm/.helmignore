@@ -1,0 +1,10 @@
+# Helm ignore patterns
+.git/
+.gitignore
+README.md
+docs/
+k8s/
+configs/
+platform-api/
+*.md
+.DS_Store

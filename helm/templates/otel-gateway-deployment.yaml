@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector-gateway
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: otel-collector-gateway
+    component: gateway
+spec:
+  replicas: {{ .Values.otelGateway.replicas }}
+  selector:
+    matchLabels:
+      app: otel-collector-gateway
+  template:
+    metadata:
+      labels:
+        app: otel-collector-gateway
+        component: gateway
+    spec:
+      serviceAccountName: otel-collector
+      containers:
+      - name: otel-collector
+        image: {{ .Values.otelGateway.image }}
+        args:
+          - --config=/etc/otel-collector-config/config.yaml
+        ports:
+        - name: otlp-grpc
+          containerPort: 4317
+          protocol: TCP
+        - name: otlp-http
+          containerPort: 4318
+          protocol: TCP
+        - name: prometheus
+          containerPort: 9464
+          protocol: TCP
+        - name: metrics
+          containerPort: 8888
+          protocol: TCP
+        env:
+        - name: GOMEMLIMIT
+          value: "800MiB"
+        resources:
+          limits:
+            cpu: {{ .Values.otelGateway.resources.limits.cpu }}
+            memory: {{ .Values.otelGateway.resources.limits.memory }}
+          requests:
+            cpu: {{ .Values.otelGateway.resources.requests.cpu }}
+            memory: {{ .Values.otelGateway.resources.requests.memory }}
+        volumeMounts:
+        - name: otel-collector-config-vol
+          mountPath: /etc/otel-collector-config
+        {{- if .Values.authentication.enabled }}
+        - name: otel-auth-tokens
+          mountPath: /etc/otel/auth
+          readOnly: true
+        {{- end }}
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 13133
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 13133
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      volumes:
+      - name: otel-collector-config-vol
+        configMap:
+          name: otel-gateway-config

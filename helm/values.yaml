@@ -1,0 +1,167 @@
+namespace: custom-metrics
+
+# Authentication configuration  
+# Using basicauth extension with inline htpasswd format
+authentication:
+  enabled: true  # Set to true to enable API key authentication
+  type: basicauth  # Using basicauth (username:password format)
+  # List of valid API tokens (managed via ConfigMap)
+  tokens:
+    - "b17e3a0da9f4dfaa0cdfba4d88e0784a368c877ecc2ae71b8d7f6925654ceccb"  # platform-api
+    - "3a64ec31cfb81f550b3f6d323170c62dfc6a80a8112f31b5ca328d70f370d744"  # service-a
+    - "fca15221ff6195c6e8aebc246a4133be364cab29d57628d3a02ba93d38b9c3e4"  # service-b
+    - "26676848665677098835a5f9fbf18bdd0e79e6bb97e2df2c13111d3c1985d236"  # admin
+
+# Conditional deployment flags
+deployPrometheus: true  # Set to false if Prometheus already exists
+deployGrafana: true     # Set to false if Grafana already exists
+
+# Existing installations (used when deploy* is false)
+existingPrometheus:
+  enabled: false
+  # If using existing Prometheus, provide the service details
+  service:
+    name: prometheus-server
+    namespace: monitoring
+    port: 9090
+
+existingGrafana:
+  enabled: false
+  # If using existing Grafana, provide the service details
+  service:
+    name: grafana
+    namespace: monitoring
+    port: 80
+
+otelAgent:
+  image: otel/opentelemetry-collector-contrib:0.115.0
+  resources:
+    limits:
+      cpu: 200m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+otelGateway:
+  image: otel/opentelemetry-collector-contrib:0.115.0
+  replicas: 2
+  resources:
+    limits:
+      cpu: 500m
+      memory: 1Gi
+    requests:
+      cpu: 250m
+      memory: 512Mi
+
+platformAPI:
+  image:
+    repository: your-registry/platform-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 2
+  jwtSecret: change-this-secret-in-production
+  resources:
+    limits:
+      cpu: 300m
+      memory: 512Mi
+    requests:
+      cpu: 150m
+      memory: 256Mi
+
+platformUI:
+  image:
+    repository: your-registry/platform-ui
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicaCount: 2
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+prometheus:
+  enabled: true  # Deploy Prometheus (ignored if deployPrometheus is false)
+  image: prom/prometheus:v2.47.0
+  replicas: 1
+  retention: 15d
+  resources:
+    limits:
+      cpu: 500m
+      memory: 2Gi
+    requests:
+      cpu: 250m
+      memory: 1Gi
+  storage:
+    size: 50Gi
+    storageClass: ""  # Use default storage class
+
+grafana:
+  enabled: true  # Deploy Grafana (ignored if deployGrafana is false)
+  image: grafana/grafana:10.1.0
+  resources:
+    limits:
+      cpu: 200m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 256Mi
+  adminPassword: admin123
+  plugins: "grafana-piechart-panel"
+  persistence:
+    enabled: true
+    size: 10Gi
+    storageClass: ""  # Use default storage class
+
+hpa:
+  otelGateway:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+  platformApi:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+
+filterRules:
+  # Approved metric names - populated by the platform-api syncer
+  # This list will be dynamically updated when metrics are approved in the platform UI
+  include_patterns: []  # Will be populated from approved-metrics ConfigMap
+  
+  # Always exclude debug/test metrics
+  exclude_patterns:
+    - ".*_debug$"
+    - ".*_test$"
+    - "temporary_.*"
+  
+  # Always allow OTel internal metrics
+  otel_internal_patterns:
+    - "^otelcol_.*"
+
+services:
+  grafana:
+    type: LoadBalancer
+  otelAgent:
+    type: ClusterIP
+  otelGateway:
+    type: NodePort
+    # NodePort range: 30000-32767
+    nodePorts:
+      grpc: 30317  # OTLP gRPC on NodePort 30317
+      http: 30318  # OTLP HTTP on NodePort 30318
+  platformApi:
+    type: ClusterIP
+
+# TLS configuration for OTel Gateway NodePort
+tls:
+  enabled: true
+  # Secret name containing TLS certificate
+  secretName: otel-gateway-tls
+  # Certificate and key will be mounted to the OTel Gateway pods
+

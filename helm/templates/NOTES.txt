@@ -1,0 +1,92 @@
+🎉 Custom Metrics Infrastructure has been deployed!
+
+Your release is named: {{ .Release.Name }}
+Namespace: {{ .Values.namespace }}
+
+📊 DEPLOYED COMPONENTS:
+✅ OpenTelemetry Collector Agent (DaemonSet)
+✅ OpenTelemetry Collector Gateway (Deployment - {{ .Values.otelGateway.replicas }} replicas)
+{{- if gt (int .Values.platformAPI.replicaCount) 0 }}
+✅ Platform API (Deployment - {{ .Values.platformAPI.replicaCount }} replicas)
+{{- end }}
+✅ Grafana (Deployment)
+{{- if .Values.hpa.otelGateway.enabled }}
+✅ HPA for OTel Gateway ({{ .Values.hpa.otelGateway.minReplicas }}-{{ .Values.hpa.otelGateway.maxReplicas }} replicas)
+{{- end }}
+{{- if .Values.hpa.platformApi.enabled }}
+✅ HPA for Platform API ({{ .Values.hpa.platformApi.minReplicas }}-{{ .Values.hpa.platformApi.maxReplicas }} replicas)
+{{- end }}
+
+🔍 VERIFY DEPLOYMENT:
+
+1. Check pod status:
+   kubectl get pods -n {{ .Values.namespace }}
+
+2. Check services:
+   kubectl get svc -n {{ .Values.namespace }}
+
+3. View logs:
+   kubectl logs -n {{ .Values.namespace }} -l app=otel-collector-gateway --tail=50
+
+📡 SEND METRICS TO:
+
+OTLP Endpoints (from within cluster):
+  gRPC: otel-collector-agent:4317
+  HTTP: otel-collector-agent:4318
+
+🎨 ACCESS GRAFANA:
+
+{{- if eq .Values.services.grafana.type "LoadBalancer" }}
+Get the LoadBalancer IP:
+  kubectl get svc grafana -n {{ .Values.namespace }}
+
+Then access: http://<EXTERNAL-IP>
+{{- else }}
+Port-forward to access locally:
+  kubectl port-forward -n {{ .Values.namespace }} svc/grafana 3000:80
+
+Then access: http://localhost:3000
+{{- end }}
+
+Credentials:
+  Username: admin
+  Password: {{ .Values.grafana.adminPassword }}
+
+⚠️  IMPORTANT: Change the default Grafana password in production!
+
+📊 TEST PROMETHEUS METRICS:
+
+Port-forward to Prometheus endpoint:
+  kubectl port-forward -n {{ .Values.namespace }} svc/otel-collector-gateway 9464:9464
+
+View metrics:
+  curl http://localhost:9464/metrics
+
+🔧 MANAGEMENT:
+
+Upgrade:
+  helm upgrade {{ .Release.Name }} ./helm -n {{ .Values.namespace }}
+
+Uninstall:
+  helm uninstall {{ .Release.Name }} -n {{ .Values.namespace }}
+
+Check status:
+  helm status {{ .Release.Name }} -n {{ .Values.namespace }}
+
+📚 DOCUMENTATION:
+
+For detailed documentation, see:
+- README.md - Overview and quick start
+- docs/deployment.md - Deployment guide
+- docs/configuration.md - Configuration reference
+- docs/examples.md - Usage examples (Python, Go, Node.js, Java)
+
+🎯 NEXT STEPS:
+
+1. Verify all pods are running (see commands above)
+2. Access Grafana and explore the Prometheus datasource
+3. Send test metrics using examples from docs/examples.md
+4. Create custom dashboards in Grafana
+5. Configure metric filters in ConfigMaps as needed
+
+Happy Monitoring! 📈✨

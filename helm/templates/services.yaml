@@ -1,0 +1,127 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector-agent
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: otel-collector-agent
+    component: agent
+spec:
+  type: {{ .Values.services.otelAgent.type }}
+  ports:
+  - name: otlp-grpc
+    port: 4317
+    targetPort: 4317
+    protocol: TCP
+  - name: otlp-http
+    port: 4318
+    targetPort: 4318
+    protocol: TCP
+  - name: metrics
+    port: 8888
+    targetPort: 8888
+    protocol: TCP
+  selector:
+    app: otel-collector-agent
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector-gateway
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: otel-collector-gateway
+    component: gateway
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9464"
+    prometheus.io/path: "/metrics"
+spec:
+  type: {{ .Values.services.otelGateway.type }}
+  ports:
+  - name: otlp-grpc
+    port: 4317
+    targetPort: 4317
+    protocol: TCP
+    {{- if eq .Values.services.otelGateway.type "NodePort" }}
+    nodePort: {{ .Values.services.otelGateway.nodePorts.grpc }}
+    {{- end }}
+  - name: otlp-http
+    port: 4318
+    targetPort: 4318
+    protocol: TCP
+    {{- if eq .Values.services.otelGateway.type "NodePort" }}
+    nodePort: {{ .Values.services.otelGateway.nodePorts.http }}
+    {{- end }}
+  - name: prometheus
+    port: 9464
+    targetPort: 9464
+    protocol: TCP
+  - name: metrics
+    port: 8888
+    targetPort: 8888
+    protocol: TCP
+  selector:
+    app: otel-collector-gateway
+
+---
+# Backend API Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "custom-metrics-infra.fullname" . }}-platform-api
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: platform-api
+    component: backend
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  selector:
+    app: platform-api
+    component: backend
+
+---
+# Frontend UI Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "custom-metrics-infra.fullname" . }}-platform-ui
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: platform-ui
+    component: frontend
+spec:
+  type: LoadBalancer
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+    protocol: TCP
+  selector:
+    app: platform-ui
+    component: frontend
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: grafana
+    component: visualization
+spec:
+  type: {{ .Values.services.grafana.type }}
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  selector:
+    app: grafana

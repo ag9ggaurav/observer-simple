@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # Home Service (Service Catalog + Main API)
+  home-service:
+    build:
+      context: .
+      dockerfile: svcs/home-service/Dockerfile
+    ports:
+      - "8080:8080"  # API
+      - "3000:3000"  # Frontend
+    environment:
+      - PORT=8080
+      - FRONTEND_PORT=3000
+      - JWT_SECRET=demo-secret-change-in-production
+      - DB_PATH=/data/home.db
+    volumes:
+      - home-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - platform-network
+
+  # Smart Observe Service
+  smart-observe-service:
+    build:
+      context: .
+      dockerfile: svcs/smart-observe-service/Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - JWT_SECRET=demo-secret-change-in-production
+      - DB_PATH=/data/metrics.db
+      - K8S_NAMESPACE=custom-metrics
+      - FILTER_CONFIGMAP_NAME=otel-gateway-config
+      - SYNC_INTERVAL=30s
+    volumes:
+      - metrics-data:/data
+    depends_on:
+      - home-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - platform-network
+
+  # MCP Query Service
+  mcp-query-service:
+    build:
+      context: .
+      dockerfile: svcs/mcp-query-service/Dockerfile
+    ports:
+      - "8082:8082"
+    environment:
+      - PORT=8082
+      - JWT_SECRET=demo-secret-change-in-production
+      - PROMETHEUS_URL=http://prometheus:9090
+      - GRAFANA_URL=http://grafana:3000
+      - GRAFANA_API_KEY=admin
+    depends_on:
+      - home-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - platform-network
+
+  # Prometheus (for testing)
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./configs/development/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - platform-network
+
+  # Grafana (for testing)
+  grafana:
+    image: grafana/grafana:10.1.0
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - platform-network
+
+networks:
+  platform-network:
+    driver: bridge
+
+volumes:
+  home-data:
+  metrics-data:
+  prometheus-data:
+  grafana-data:
