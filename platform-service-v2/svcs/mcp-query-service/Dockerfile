@@ -14,7 +14,7 @@ RUN go mod download
 
 # Copy source code
 COPY svcs/mcp-query-service ./
-COPY svcs/shared ../shared
+# COPY svcs/shared ../shared
 
 # Build with CGO enabled
 RUN CGO_ENABLED=1 GOOS=linux go build -o mcp-query-service ./backend

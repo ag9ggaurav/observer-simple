@@ -14,7 +14,7 @@ RUN go mod download
 
 # Copy source code
 COPY svcs/smart-observe-service ./
-COPY svcs/shared ../shared
+# COPY svcs/shared ../shared
 
 # Build with CGO enabled for SQLite
 RUN CGO_ENABLED=1 GOOS=linux go build -a -installsuffix cgo -o smart-observe-service ./backend

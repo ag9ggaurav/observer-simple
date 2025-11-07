@@ -1,4 +1,4 @@
-FROM golang:1.23-alpine AS backend-builder
+FROM golang:1.25-alpine AS backend-builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN cd svcs/home-service && go mod download
 
 # Copy source code
 COPY svcs/home-service ./svcs/home-service
-COPY svcs/shared ./svcs/shared
+#COPY svcs/shared ./svcs/shared
 
 # Build
 RUN cd svcs/home-service && CGO_ENABLED=0 GOOS=linux go build -o /app/home-service ./backend
