@@ -3,6 +3,7 @@ package models
 import (
 	"encoding/json"
 	"log"
+	"os"
 	"time"
 
 	"gorm.io/driver/sqlite"
@@ -102,8 +103,16 @@ func GetDB() *gorm.DB {
 func InitDB() error {
 	var err error
 
+	// Get database path from environment, default to metrics.db
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "metrics.db"
+	}
+
+	log.Printf("Initializing database at: %s", dbPath)
+
 	// Use SQLite for development, can be swapped for PostgreSQL/MySQL in production
-	db, err = gorm.Open(sqlite.Open("metrics.db"), &gorm.Config{})
+	db, err = gorm.Open(sqlite.Open(dbPath), &gorm.Config{})
 	if err != nil {
 		return err
 	}
