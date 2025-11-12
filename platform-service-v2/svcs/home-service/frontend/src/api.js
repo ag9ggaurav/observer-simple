@@ -36,11 +36,11 @@ api.interceptors.response.use(
 );
 
 export const login = (username, password) => {
-  return api.post('/api/v1/auth/login', { username, password });
+  return api.post('/auth/login', { username, password });
 };
 
 export const getServices = () => {
-  return api.get('/api/v1/services');
+  return api.get('/services');
 };
 
 export default api;

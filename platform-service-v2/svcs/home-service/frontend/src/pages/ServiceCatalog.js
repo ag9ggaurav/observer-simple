@@ -1,38 +1,27 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { getServices } from '../api';
 import './ServiceCatalog.css';
 
 function ServiceCatalog() {
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const services = [
-    {
-      id: 'smart-observe',
-      name: 'Smart Observe',
-      description: 'Intelligent metrics onboarding and observability platform',
-      icon: '📊',
-      color: '#0066CC',
-      url: 'http://localhost:3001',
-      active: true
-    },
-    {
-      id: 'grafana',
-      name: 'Grafana',
-      description: 'Metrics visualization and dashboard management',
-      icon: '📈',
-      color: '#FF6B00',
-      url: process.env.REACT_APP_GRAFANA_URL || 'http://localhost:3000',
-      active: true,
-      external: true
-    },
-    {
-      id: 'mcp-query',
-      name: 'MCP Query',
-      description: 'AI-powered metrics querying and threshold monitoring',
-      icon: '🤖',
-      color: '#9333EA',
-      url: 'http://localhost:3002',
-      active: true
+  useEffect(() => {
+    fetchServices();
+  }, []);
+
+  const fetchServices = async () => {
+    try {
+      const response = await getServices();
+      setServices(response.data.services || []);
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching services:', err);
+      setError('Failed to load services');
+      setLoading(false);
     }
-  ];
+  };
 
   const handleServiceClick = (service) => {
     if (service.active && service.url) {
@@ -52,6 +41,30 @@ function ServiceCatalog() {
       }
     }
   };
+
+  if (loading) {
+    return (
+      <div className="service-catalog">
+        <div className="catalog-header">
+          <img src="/gruve-logo.svg" alt="Gruve" className="brand-logo" />
+          <h1>Infra Services</h1>
+          <p className="catalog-subtitle">Loading services...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="service-catalog">
+        <div className="catalog-header">
+          <img src="/gruve-logo.svg" alt="Gruve" className="brand-logo" />
+          <h1>Infra Services</h1>
+          <p className="catalog-subtitle" style={{ color: 'red' }}>{error}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="service-catalog">
