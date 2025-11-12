@@ -37,8 +37,8 @@ RUN npm install --legacy-peer-deps
 # Copy frontend source
 COPY svcs/mcp-query-service/frontend ./
 
-# Build with PUBLIC_URL for subpath deployment
-ENV PUBLIC_URL=/platform-services/mcp-query
+# Build at root path since services are accessed directly via NodePort
+ENV PUBLIC_URL=/
 ENV REACT_APP_API_URL=""
 # Build frontend
 RUN npm run build

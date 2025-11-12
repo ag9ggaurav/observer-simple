@@ -28,11 +28,15 @@ function App() {
   };
 
   if (!isAuthenticated()) {
+    // Determine the home service URL based on environment
+    const homeServiceUrl = process.env.REACT_APP_HOME_SERVICE_URL || 
+                          window.location.protocol + '//' + window.location.hostname + ':30080';
+    
     return (
       <div style={{ padding: '50px', textAlign: 'center' }}>
         <h2>Authentication Required</h2>
         <p>Please login at the Home Service to access Smart Observe</p>
-        <a href="http://localhost:3000/login" style={{ color: '#007bff' }}>
+        <a href={`${homeServiceUrl}/login`} style={{ color: '#007bff' }}>
           Go to Login
         </a>
       </div>
@@ -44,11 +48,10 @@ function App() {
       <div className="App">
         <Header />
         <Routes>
-          <Route path="/smart-observe" element={<SmartObserve />} />
+          <Route path="/" element={<SmartObserve />} />
           <Route path="/metrics-onboarding" element={<MetricsOnboarding />} />
           <Route path="/metrics-list" element={<MetricsList />} />
           <Route path="/projects" element={<ProjectOnboarding />} />
-          <Route path="/" element={<Navigate to="/smart-observe" />} />
         </Routes>
       </div>
     </Router>
