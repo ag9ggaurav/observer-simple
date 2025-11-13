@@ -8,12 +8,12 @@ data:
   PORT: "8082"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
-  # LLM Configuration - Disabled by default (enable after deploying vLLM)
+  # LLM Configuration - Disabled by default (enable after deploying Ollama/vLLM)
   LLM_ENABLED: "false"
-  # Uncomment after deploying vLLM:
+  # Uncomment after deploying Ollama:
   # LLM_ENABLED: "true"
-  # LLM_BASE_URL: "http://vllm-cpu-service.llm-services.svc.cluster.local:8000/v1"
-  # LLM_MODEL: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+  # LLM_BASE_URL: "http://ollama-service.llm-services.svc.cluster.local:11434/v1"
+  # LLM_MODEL: "deepseek-coder:1.3b"
   # OPENAI_API_KEY: "EMPTY"
 ---
 apiVersion: apps/v1

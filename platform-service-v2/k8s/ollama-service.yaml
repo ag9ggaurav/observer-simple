@@ -1,0 +1,105 @@
+---
+# Create namespace first
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-services
+---
+# Ollama deployment (automatically handles CPU/GPU)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ollama
+  namespace: llm-services
+  labels:
+    app: ollama
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama
+  template:
+    metadata:
+      labels:
+        app: ollama
+    spec:
+      containers:
+      - name: ollama
+        image: ollama/ollama:latest
+        ports:
+        - containerPort: 11434
+          name: http
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+        volumeMounts:
+        - name: ollama-data
+          mountPath: /root/.ollama
+        env:
+        - name: OLLAMA_HOST
+          value: "0.0.0.0:11434"
+      volumes:
+      - name: ollama-data
+        emptyDir:
+          sizeLimit: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama-service
+  namespace: llm-services
+spec:
+  type: ClusterIP
+  ports:
+  - port: 11434
+    targetPort: 11434
+    name: http
+  selector:
+    app: ollama
+---
+# NodePort for external access (testing)
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama-nodeport
+  namespace: llm-services
+spec:
+  type: NodePort
+  ports:
+  - port: 11434
+    targetPort: 11434
+    nodePort: 30084
+    name: http
+  selector:
+    app: ollama
+---
+# Job to pull the model after Ollama starts
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ollama-pull-model
+  namespace: llm-services
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: model-puller
+        image: curlimages/curl:latest
+        command:
+        - sh
+        - -c
+        - |
+          echo "Waiting for Ollama to be ready..."
+          until curl -f http://ollama-service:11434/api/tags 2>/dev/null; do
+            sleep 5
+          done
+          echo "Pulling deepseek-coder model..."
+          curl -X POST http://ollama-service:11434/api/pull \
+            -H "Content-Type: application/json" \
+            -d '{"name": "deepseek-coder:1.3b"}'
+          echo "Model pull initiated"

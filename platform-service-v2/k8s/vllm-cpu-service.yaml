@@ -37,12 +37,16 @@ spec:
         - float16
         - --max-model-len
         - "2048"
-        - --device
-        - cpu
+        - --tensor-parallel-size
+        - "1"
         # CPU-specific optimizations
         env:
         - name: VLLM_USE_CPU
           value: "1"
+        - name: CUDA_VISIBLE_DEVICES
+          value: ""
+        - name: VLLM_WORKER_MULTIPROC_METHOD
+          value: "spawn"
         ports:
         - containerPort: 8000
           name: http
