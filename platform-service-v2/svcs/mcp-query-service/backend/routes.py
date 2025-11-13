@@ -21,8 +21,16 @@ router = APIRouter()
 # Initialize clients
 prom_client = PrometheusClient(settings.prometheus_url)
 llm_client = None
-if settings.openai_api_key:
-    llm_client = LLMClient(settings.openai_api_key, settings.llm_model)
+if settings.llm_enabled:
+    try:
+        llm_client = LLMClient(
+            api_key=settings.openai_api_key or "EMPTY",
+            model=settings.llm_model,
+            base_url=settings.llm_base_url
+        )
+        logger.info(f"✅ LLM client initialized: {settings.llm_model}")
+    except Exception as e:
+        logger.warning(f"⚠️ LLM client initialization failed: {e}. Natural language queries will be disabled.")
 anomaly_detector = AnomalyDetector()
 
 

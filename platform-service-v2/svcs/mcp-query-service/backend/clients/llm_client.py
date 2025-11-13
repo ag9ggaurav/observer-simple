@@ -3,15 +3,35 @@ import openai
 from typing import Dict, List, Optional, Any
 import json
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
 
 class LLMClient:
-    def __init__(self, api_key: str, model: str = "gpt-4"):
-        self.client = openai.OpenAI(api_key=api_key)
+    def __init__(
+        self, 
+        api_key: str = "EMPTY", 
+        model: str = "gpt-4",
+        base_url: Optional[str] = None
+    ):
+        """Initialize LLM client
+        
+        Args:
+            api_key: API key (use "EMPTY" for vLLM/local models)
+            model: Model name (e.g., "gpt-4", "deepseek-coder", "llama-3.1-8b")
+            base_url: Custom API endpoint (e.g., "http://vllm-service:8000/v1" for vLLM)
+        """
+        # Use custom base_url if provided, otherwise use OpenAI default
+        if base_url:
+            self.client = openai.OpenAI(api_key=api_key, base_url=base_url)
+            logger.info(f"✅ LLM client initialized with custom endpoint: {base_url}")
+        else:
+            self.client = openai.OpenAI(api_key=api_key)
+            logger.info(f"✅ LLM client initialized with OpenAI")
+        
         self.model = model
-        logger.info(f"LLM client initialized with model: {model}")
+        logger.info(f"📦 Using model: {model}")
     
     async def translate_to_promql(
         self,

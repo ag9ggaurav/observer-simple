@@ -1,0 +1,133 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-services
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vllm-config
+  namespace: llm-services
+data:
+  MODEL_NAME: "deepseek-ai/deepseek-coder-6.7b-instruct"
+  # Alternatives:
+  # meta-llama/Meta-Llama-3.1-8B-Instruct
+  # Qwen/Qwen2.5-Coder-7B-Instruct
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-service
+  namespace: llm-services
+  labels:
+    app: vllm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm
+  template:
+    metadata:
+      labels:
+        app: vllm
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:latest
+        args:
+        - --model
+        - $(MODEL_NAME)
+        - --host
+        - "0.0.0.0"
+        - --port
+        - "8000"
+        - --dtype
+        - auto
+        - --max-model-len
+        - "4096"
+        - --gpu-memory-utilization
+        - "0.9"
+        # Use smaller context for faster inference
+        env:
+        - name: MODEL_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: vllm-config
+              key: MODEL_NAME
+        - name: HF_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: huggingface-token
+              key: token
+              optional: true
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            memory: "8Gi"
+            cpu: "2"
+            nvidia.com/gpu: "1"  # Requires 1 GPU
+          limits:
+            memory: "16Gi"
+            cpu: "4"
+            nvidia.com/gpu: "1"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 120
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 90
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+      # Tolerate GPU nodes
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-service
+  namespace: llm-services
+  labels:
+    app: vllm
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8000
+    targetPort: 8000
+    protocol: TCP
+    name: http
+  selector:
+    app: vllm
+---
+# Optional: NodePort for external access (testing)
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-nodeport
+  namespace: llm-services
+  labels:
+    app: vllm
+spec:
+  type: NodePort
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30083
+    protocol: TCP
+    name: http
+  selector:
+    app: vllm

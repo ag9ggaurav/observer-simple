@@ -16,9 +16,11 @@ class Settings(BaseSettings):
         "http://prometheus-kube-prometheus-prometheus.prometheus.svc.cluster.local:9090"
     )
     
-    # LLM Configuration
-    openai_api_key: Optional[str] = os.getenv("OPENAI_API_KEY")
+    # LLM Configuration (supports OpenAI, vLLM, or any OpenAI-compatible API)
+    openai_api_key: Optional[str] = os.getenv("OPENAI_API_KEY", "EMPTY")
     llm_model: str = os.getenv("LLM_MODEL", "gpt-4")
+    llm_base_url: Optional[str] = os.getenv("LLM_BASE_URL")  # e.g., "http://vllm-service:8000/v1"
+    llm_enabled: bool = os.getenv("LLM_ENABLED", "true").lower() == "true"
     
     # Database
     database_url: str = os.getenv("DATABASE_URL", "sqlite:////data/mcp_query.db")

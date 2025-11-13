@@ -8,6 +8,13 @@ data:
   PORT: "8082"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
+  # LLM Configuration - Disabled by default (enable after deploying vLLM)
+  LLM_ENABLED: "false"
+  # Uncomment after deploying vLLM:
+  # LLM_ENABLED: "true"
+  # LLM_BASE_URL: "http://vllm-cpu-service.llm-services.svc.cluster.local:8000/v1"
+  # LLM_MODEL: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+  # OPENAI_API_KEY: "EMPTY"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -65,6 +72,11 @@ spec:
             configMapKeyRef:
               name: mcp-query-config
               key: SMART_OBSERVE_URL
+        - name: LLM_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: mcp-query-config
+              key: LLM_ENABLED
         resources:
           requests:
             memory: "128Mi"
