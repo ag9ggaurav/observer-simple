@@ -48,6 +48,8 @@ spec:
         - "0.85"
         - --tensor-parallel-size
         - "1"
+        - --api-key
+        - "EMPTY"
         env:
         - name: HF_HOME
           value: /root/.cache/huggingface
