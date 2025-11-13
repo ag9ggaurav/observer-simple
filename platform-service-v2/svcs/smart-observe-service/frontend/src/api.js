@@ -36,32 +36,32 @@ api.interceptors.response.use(
 );
 
 // Metrics API
-export const getMetrics = () => api.get('/api/v1/metrics');
-export const createMetric = (metric) => api.post('/api/v1/metrics', metric);
-export const updateMetric = (id, metric) => api.put(`/api/v1/metrics/${id}`, metric);
-export const deleteMetric = (id) => api.delete(`/api/v1/metrics/${id}`);
-export const approveMetric = (id) => api.post(`/api/v1/metrics/${id}/approve`);
-export const calculateCost = (id) => api.post(`/api/v1/metrics/${id}/calculate-cost`);
+export const getMetrics = () => api.get('/metrics');
+export const createMetric = (metric) => api.post('/metrics', metric);
+export const updateMetric = (id, metric) => api.put(`/metrics/${id}`, metric);
+export const deleteMetric = (id) => api.delete(`/metrics/${id}`);
+export const approveMetric = (id) => api.post(`/metrics/${id}/approve`);
+export const calculateCost = (id) => api.post(`/metrics/${id}/calculate-cost`);
 
 // Sync API
-export const triggerSync = () => api.post('/api/v1/sync');
+export const triggerSync = () => api.post('/sync');
 
 // Teams API
-export const getTeams = () => api.get('/api/v1/teams');
-export const createTeam = (team) => api.post('/api/v1/teams', team);
+export const getTeams = () => api.get('/teams');
+export const createTeam = (team) => api.post('/teams', team);
 
 // Services API
-export const getServices = () => api.get('/api/v1/services');
-export const createService = (service) => api.post('/api/v1/services', service);
+export const getServices = () => api.get('/services');
+export const createService = (service) => api.post('/services', service);
 
 // Projects API
-export const getProjects = () => api.get('/api/v1/projects');
-export const createProject = (project) => api.post('/api/v1/projects', project);
-export const getProject = (id) => api.get(`/api/v1/projects/${id}`);
-export const deleteProject = (id) => api.delete(`/api/v1/projects/${id}`);
-export const regenerateToken = (id) => api.post(`/api/v1/projects/${id}/regenerate-token`);
-export const suspendProject = (id) => api.post(`/api/v1/projects/${id}/suspend`);
-export const activateProject = (id) => api.post(`/api/v1/projects/${id}/activate`);
-export const syncAllTokens = () => api.post('/api/v1/projects/sync-tokens');
+export const getProjects = () => api.get('/projects');
+export const createProject = (project) => api.post('/projects', project);
+export const getProject = (id) => api.get(`/projects/${id}`);
+export const deleteProject = (id) => api.delete(`/projects/${id}`);
+export const regenerateToken = (id) => api.post(`/projects/${id}/regenerate-token`);
+export const suspendProject = (id) => api.post(`/projects/${id}/suspend`);
+export const activateProject = (id) => api.post(`/projects/${id}/activate`);
+export const syncAllTokens = () => api.post('/projects/sync-tokens');
 
 export default api;
