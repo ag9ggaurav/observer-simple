@@ -2,7 +2,7 @@
 set -e
 
 echo "================================================"
-echo "🔧 Rebuilding Smart Observe with DB Path Fix"
+echo "🔧 Rebuilding Smart Observe"
 echo "================================================"
 
 cd ~/development/observer-simple/platform-service-v2

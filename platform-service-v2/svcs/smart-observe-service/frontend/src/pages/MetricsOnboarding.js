@@ -35,17 +35,15 @@ function MetricsOnboarding() {
         getTeams(),
         getServices(),
       ]);
+      
+      console.log('Teams fetched:', teamsRes.data.teams);
+      console.log('Services fetched:', servicesRes.data.services);
+      
       setTeams(teamsRes.data.teams || []);
       setServices(servicesRes.data.services || []);
-      
-      if (teamsRes.data.teams?.length > 0) {
-        setFormData(prev => ({ ...prev, team_id: teamsRes.data.teams[0].id }));
-      }
-      if (servicesRes.data.services?.length > 0) {
-        setFormData(prev => ({ ...prev, service_id: servicesRes.data.services[0].id }));
-      }
     } catch (err) {
       console.error('Error fetching data:', err);
+      setError('Failed to load teams and services. Please refresh the page.');
     }
   };
 
@@ -259,6 +257,7 @@ function MetricsOnboarding() {
             <div className="form-group">
               <label>Team *</label>
               <select name="team_id" value={formData.team_id} onChange={handleInputChange} required>
+                <option value="">Select team</option>
                 {teams.map(team => (
                   <option key={team.id} value={team.id}>{team.name}</option>
                 ))}
@@ -268,6 +267,7 @@ function MetricsOnboarding() {
             <div className="form-group">
               <label>Service *</label>
               <select name="service_id" value={formData.service_id} onChange={handleInputChange} required>
+                <option value="">Select service</option>
                 {services.map(service => (
                   <option key={service.id} value={service.id}>{service.name}</option>
                 ))}
