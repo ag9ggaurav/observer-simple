@@ -27,7 +27,7 @@ class Alert(Base):
     resolved_at = Column(DateTime)
     last_checked = Column(DateTime)
     trigger_count = Column(Integer, default=0)
-    metadata = Column(JSON, default={})
+    extra_data = Column(JSON, default={})
 
 
 class AlertHistory(Base):
@@ -41,7 +41,7 @@ class AlertHistory(Base):
     threshold = Column(Float)
     message = Column(String)
     timestamp = Column(DateTime, default=datetime.now)
-    metadata = Column(JSON, default={})
+    extra_data = Column(JSON, default={})
 
 
 class AnomalyResult(Base):

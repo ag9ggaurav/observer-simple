@@ -271,5 +271,5 @@ class AlertManager:
             "resolved_at": alert.resolved_at.isoformat() if alert.resolved_at else None,
             "last_checked": alert.last_checked.isoformat() if alert.last_checked else None,
             "trigger_count": alert.trigger_count,
-            "metadata": alert.metadata
+            "extra_data": alert.extra_data
         }
