@@ -8,7 +8,7 @@ data:
   PORT: "8080"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://10.7.254.20:30081"
-  GRAFANA_URL: "http://10.7.254.20:3000"
+  GRAFANA_URL: "http://10.7.254.20:30300"
   MCP_QUERY_URL: "http://10.7.254.20:30082"
 ---
 apiVersion: apps/v1
