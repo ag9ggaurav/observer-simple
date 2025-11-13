@@ -1,0 +1,8 @@
+# Custom values to disable Platform API/UI
+# These are deployed separately in platform-services namespace
+
+platformAPI:
+  replicaCount: 0
+
+platformUI:
+  replicaCount: 0
