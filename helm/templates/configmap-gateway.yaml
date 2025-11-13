@@ -59,7 +59,7 @@ data:
       filter:
         metrics:
           include:
-            match_type: strict
+            match_type: regexp
             metric_names:
               # Placeholder - will be replaced by syncer with approved metric names
               # Example: ["platform_cpu_usage", "platform_gpu_usage"]
@@ -70,6 +70,7 @@ data:
             {{- else }}
               # No metrics approved yet - syncer will populate this
               - "^otelcol_.*"  # Always allow OTel internal metrics
+              - "custom_toal"   # Allow custom_toal metric
             {{- end }}
           
           # Exclude debug/test metrics
