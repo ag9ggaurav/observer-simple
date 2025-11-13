@@ -28,6 +28,7 @@ spec:
         app: mcp-query-service
         tier: backend
     spec:
+      serviceAccountName: platform-services-sa
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

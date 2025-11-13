@@ -30,6 +30,7 @@ spec:
         app: home-service
         tier: backend
     spec:
+      serviceAccountName: platform-services-sa
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
