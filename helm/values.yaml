@@ -13,24 +13,24 @@ authentication:
     - "26676848665677098835a5f9fbf18bdd0e79e6bb97e2df2c13111d3c1985d236"  # admin
 
 # Conditional deployment flags
-deployPrometheus: true  # Set to false if Prometheus already exists
-deployGrafana: true     # Set to false if Grafana already exists
+deployPrometheus: false  # Set to false if Prometheus already exists (CONFIGURED)
+deployGrafana: false     # Set to false if Grafana already exists (CONFIGURED)
 
 # Existing installations (used when deploy* is false)
 existingPrometheus:
-  enabled: false
+  enabled: true  # Using existing Prometheus in 'prometheus' namespace
   # If using existing Prometheus, provide the service details
   service:
-    name: prometheus-server
-    namespace: monitoring
+    name: prometheus-kube-prometheus-prometheus
+    namespace: prometheus
     port: 9090
 
 existingGrafana:
-  enabled: false
+  enabled: true  # Using existing Grafana in 'prometheus' namespace
   # If using existing Grafana, provide the service details
   service:
-    name: grafana
-    namespace: monitoring
+    name: prometheus-grafana
+    namespace: prometheus
     port: 80
 
 otelAgent:
