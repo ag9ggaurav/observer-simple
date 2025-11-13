@@ -104,21 +104,32 @@ function MetricsOnboarding() {
     setError('');
     setSuccess('');
     
+    console.log('Form submitted with data:', formData);
+    
     // Validate metric name before submission
     const nameError = validateMetricName(formData.name);
     if (nameError) {
       setError(nameError);
+      console.error('Validation error:', nameError);
       return;
     }
     
     setLoading(true);
 
     try {
+      console.log('Creating metric...');
       const response = await createMetric(formData);
+      console.log('Create metric response:', response);
+      
       setSuccess('Metric created successfully!');
       
       // Calculate cost
-      const costRes = await calculateCost(response.data.id);
+      const metricId = response.data.id || response.data.ID;
+      console.log('Calculating cost for metric:', metricId);
+      
+      const costRes = await calculateCost(metricId);
+      console.log('Cost calculation response:', costRes);
+      
       setCostData(costRes.data);
       setShowCost(true);
 
@@ -127,7 +138,9 @@ function MetricsOnboarding() {
         navigate('/smart-observe/metrics');
       }, 3000);
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to create metric');
+      console.error('Error submitting metric:', err);
+      console.error('Error response:', err.response);
+      setError(err.response?.data?.error || err.message || 'Failed to create metric');
     } finally {
       setLoading(false);
     }
