@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
       - name: vllm
-        image: vllm/vllm-openai:v0.6.0  # Use specific version to avoid CUDA 12.8 requirement
+        image: vllm/vllm-openai:v0.5.4  # Older version with CUDA 12.1 (more compatible)
         args:
         - --model
         - "Qwen/Qwen2.5-Coder-7B-Instruct"  # 7B model for GPU
