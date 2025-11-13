@@ -34,7 +34,7 @@ existingGrafana:
     port: 80
 
 otelAgent:
-  image: otel/opentelemetry-collector-contrib:0.115.0
+  image: otel/opentelemetry-collector-contrib:0.91.0
   resources:
     limits:
       cpu: 200m
@@ -44,7 +44,7 @@ otelAgent:
       memory: 256Mi
 
 otelGateway:
-  image: otel/opentelemetry-collector-contrib:0.115.0
+  image: otel/opentelemetry-collector-contrib:0.91.0
   replicas: 2
   resources:
     limits:
