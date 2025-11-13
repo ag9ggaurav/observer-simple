@@ -23,8 +23,13 @@ spec:
       labels:
         app: vllm-qwen
     spec:
-      nodeSelector:
-        nvidia.com/gpu.present: "true"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/control-plane
+                operator: Exists
       containers:
       - name: vllm
         image: nvidia/cuda:12.1.0-devel-ubuntu22.04
