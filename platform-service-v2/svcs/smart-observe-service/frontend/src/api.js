@@ -29,7 +29,9 @@ api.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status === 401) {
       localStorage.removeItem('token');
-      window.location.href = 'http://localhost:3000/login';
+      const protocol = window.location.protocol;
+      const hostname = window.location.hostname;
+      window.location.href = `${protocol}//${hostname}:30080/login`;
     }
     return Promise.reject(error);
   }

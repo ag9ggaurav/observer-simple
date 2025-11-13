@@ -135,7 +135,7 @@ function MetricsOnboarding() {
 
       // Reset form after 3 seconds
       setTimeout(() => {
-        navigate('/smart-observe/metrics');
+        navigate('/metrics-list');
       }, 3000);
     } catch (err) {
       console.error('Error submitting metric:', err);
@@ -148,7 +148,7 @@ function MetricsOnboarding() {
 
   return (
     <div className="container" style={{ paddingTop: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-      <button className="back-button" onClick={() => navigate('/smart-observe')}>
+      <button className="back-button" onClick={() => navigate('/')}>
         ← Back to Smart Observe
       </button>
 
@@ -291,7 +291,7 @@ function MetricsOnboarding() {
           <button type="submit" className="btn btn-success" disabled={loading} style={{ marginRight: '10px' }}>
             {loading ? 'Submitting...' : 'Submit Metric'}
           </button>
-          <button type="button" onClick={() => navigate('/metrics')} className="btn">
+          <button type="button" onClick={() => navigate('/metrics-list')} className="btn">
             Cancel
           </button>
         </form>
