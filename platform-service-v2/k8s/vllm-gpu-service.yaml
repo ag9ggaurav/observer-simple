@@ -1,0 +1,116 @@
+---
+# Create namespace first
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-services
+---
+# vLLM GPU deployment with Qwen model
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-qwen
+  namespace: llm-services
+  labels:
+    app: vllm-qwen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-qwen
+  template:
+    metadata:
+      labels:
+        app: vllm-qwen
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:v0.6.0  # Use specific version to avoid CUDA 12.8 requirement
+        args:
+        - --model
+        - "Qwen/Qwen2.5-Coder-7B-Instruct"  # 7B model for GPU
+        - --host
+        - "0.0.0.0"
+        - --port
+        - "8000"
+        - --dtype
+        - auto
+        - --max-model-len
+        - "4096"
+        - --gpu-memory-utilization
+        - "0.85"
+        - --tensor-parallel-size
+        - "1"
+        env:
+        - name: HF_HOME
+          value: /tmp/huggingface
+        ports:
+        - containerPort: 8000
+          name: http
+        resources:
+          requests:
+            memory: "16Gi"
+            cpu: "4"
+            nvidia.com/gpu: "1"
+          limits:
+            memory: "32Gi"
+            cpu: "8"
+            nvidia.com/gpu: "1"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 240
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: huggingface-cache
+          mountPath: /tmp/huggingface
+      volumes:
+      - name: huggingface-cache
+        emptyDir:
+          sizeLimit: 20Gi
+      # Tolerate GPU nodes
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-qwen-service
+  namespace: llm-services
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8000
+    targetPort: 8000
+    name: http
+  selector:
+    app: vllm-qwen
+---
+# NodePort for external testing
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-nodeport
+  namespace: llm-services
+spec:
+  type: NodePort
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30085
+    name: http
+  selector:
+    app: vllm-qwen
