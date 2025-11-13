@@ -1,4 +1,10 @@
 ---
+# Create namespace first
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-services
+---
 # CPU-only vLLM deployment (slower but works without GPU)
 apiVersion: apps/v1
 kind: Deployment
