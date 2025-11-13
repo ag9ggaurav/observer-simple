@@ -1,0 +1,42 @@
+"""Configuration management for MCP Query Service"""
+import os
+from pydantic_settings import BaseSettings
+from typing import Optional
+
+
+class Settings(BaseSettings):
+    # Server Configuration
+    port: int = int(os.getenv("PORT", "8082"))
+    host: str = os.getenv("HOST", "0.0.0.0")
+    environment: str = os.getenv("ENVIRONMENT", "development")
+    
+    # Prometheus Configuration
+    prometheus_url: str = os.getenv(
+        "PROMETHEUS_URL",
+        "http://prometheus-kube-prometheus-prometheus.prometheus.svc.cluster.local:9090"
+    )
+    
+    # LLM Configuration
+    openai_api_key: Optional[str] = os.getenv("OPENAI_API_KEY")
+    llm_model: str = os.getenv("LLM_MODEL", "gpt-4")
+    
+    # Database
+    database_url: str = os.getenv("DATABASE_URL", "sqlite:////data/mcp_query.db")
+    
+    # JWT Configuration
+    jwt_secret: str = os.getenv("JWT_SECRET", "your-secret-key-change-in-production")
+    jwt_algorithm: str = os.getenv("JWT_ALGORITHM", "HS256")
+    
+    # Anomaly Detection
+    anomaly_default_algorithm: str = os.getenv("ANOMALY_DEFAULT_ALGORITHM", "isolation_forest")
+    anomaly_default_sensitivity: float = float(os.getenv("ANOMALY_DEFAULT_SENSITIVITY", "0.1"))
+    
+    # Alert Settings
+    alert_check_interval: int = int(os.getenv("ALERT_CHECK_INTERVAL", "60"))
+    
+    class Config:
+        env_file = ".env"
+        case_sensitive = False
+
+
+settings = Settings()

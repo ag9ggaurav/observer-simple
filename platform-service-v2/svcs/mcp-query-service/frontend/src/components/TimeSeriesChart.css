@@ -1,0 +1,42 @@
+.timeseries-chart-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.chart-title {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.custom-tooltip {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.tooltip-time {
+  margin: 0 0 5px 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.tooltip-value {
+  margin: 0;
+  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tooltip-anomaly {
+  margin: 5px 0 0 0;
+  color: #dc3545;
+  font-weight: 600;
+  font-size: 12px;
+}

@@ -1,7 +1,43 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import Header from './components/Header';
-import McpQuery from './pages/McpQuery';
+import QueryInterface from './pages/QueryInterface';
+import AnomalyDashboard from './pages/AnomalyDashboard';
+import AlertManager from './pages/AlertManager';
+import './App.css';
+
+function TabNavigation() {
+  const location = useLocation();
+
+  const tabs = [
+    { path: '/', label: '🔍 Query Interface', exact: true },
+    { path: '/anomaly', label: '📊 Anomaly Detection' },
+    { path: '/alerts', label: '🚨 Alert Manager' }
+  ];
+
+  const isActive = (tab) => {
+    if (tab.exact) {
+      return location.pathname === tab.path;
+    }
+    return location.pathname.startsWith(tab.path);
+  };
+
+  return (
+    <nav className="tab-navigation">
+      <div className="tabs-container">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.path}
+            to={tab.path}
+            className={`tab-link ${isActive(tab) ? 'active' : ''}`}
+          >
+            {tab.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
 
 function App() {
   useEffect(() => {
@@ -44,9 +80,15 @@ function App() {
     <Router>
       <div className="App">
         <Header />
-        <Routes>
-          <Route path="/" element={<McpQuery />} />
-        </Routes>
+        <TabNavigation />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<QueryInterface />} />
+            <Route path="/anomaly" element={<AnomalyDashboard />} />
+            <Route path="/alerts" element={<AlertManager />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
       </div>
     </Router>
   );

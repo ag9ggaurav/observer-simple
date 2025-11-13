@@ -8,7 +8,9 @@
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.20.0",
     "react-scripts": "5.0.1",
-    "axios": "^1.6.2"
+    "axios": "^1.6.2",
+    "recharts": "^2.10.0",
+    "date-fns": "^2.30.0"
   },
   "scripts": {
     "start": "PORT=3002 react-scripts start",
