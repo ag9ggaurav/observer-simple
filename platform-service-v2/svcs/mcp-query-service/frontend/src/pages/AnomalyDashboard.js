@@ -46,7 +46,7 @@ function AnomalyDashboard() {
   const fetchHistory = async () => {
     try {
       const response = await getAnomalyHistory(null, null, 20);
-      setHistory(response.data.history || []);
+      setHistory(response.data.results || response.data.history || []);
     } catch (err) {
       console.error('Failed to fetch history:', err);
     }
@@ -255,7 +255,7 @@ function AnomalyDashboard() {
                     <tbody>
                       {detectionResult.anomaly_points.slice(0, 20).map((point, idx) => (
                         <tr key={idx}>
-                          <td>{new Date(point.timestamp * 1000).toLocaleString()}</td>
+                          <td>{new Date(point.timestamp).toLocaleString()}</td>
                           <td className="value-cell">{point.value.toFixed(4)}</td>
                           <td>
                             <span className="score-badge">
@@ -312,7 +312,7 @@ function AnomalyDashboard() {
                         </span>
                       </div>
                       <div className="history-timestamp">
-                        {new Date(record.created_at).toLocaleString()}
+                        {new Date(record.timestamp).toLocaleString()}
                       </div>
                     </div>
                   );
