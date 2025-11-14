@@ -3,15 +3,18 @@
 
 echo "🏠 Updating Home Service..."
 
-# Navigate to project root
-cd /home/abishek/observe-simple || exit 1
+# Navigate to project root (auto-detect from current location)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../" && pwd)"
+cd "$PROJECT_ROOT" || exit 1
+echo "✅ In project directory: $PROJECT_ROOT"
 
 # Pull latest changes
 echo "📥 Pulling latest code..."
 git pull origin development
 
 # Navigate to platform-service-v2
-cd platform-service-v2 || exit 1
+cd "$PROJECT_ROOT/platform-service-v2" || exit 1
 
 # Build home service (from platform-service-v2 directory as context)
 echo "🐳 Building Home Service Docker image..."

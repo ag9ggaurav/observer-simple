@@ -6,9 +6,11 @@ set -e  # Exit on any error
 echo "🏠 Complete Home Service Rebuild..."
 echo "=================================="
 
-# Navigate to project root
-cd /home/abishek/observe-simple || exit 1
-echo "✅ In project directory"
+# Navigate to project root (auto-detect from current location)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../../" && pwd)"
+cd "$PROJECT_ROOT" || exit 1
+echo "✅ In project directory: $PROJECT_ROOT"
 
 # Pull latest changes
 echo ""
@@ -18,7 +20,8 @@ git pull origin development
 echo "✅ Code updated"
 
 # Navigate to platform-service-v2 (build context)
-cd platform-service-v2 || exit 1
+cd "$PROJECT_ROOT/platform-service-v2" || exit 1
+echo "✅ Build context: $(pwd)"
 
 # Remove old Docker images to force fresh build
 echo ""

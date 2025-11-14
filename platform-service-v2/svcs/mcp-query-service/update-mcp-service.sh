@@ -3,15 +3,18 @@
 
 echo "🔄 Updating MCP Query Service..."
 
-# Navigate to project
-cd /home/abishek/observe-simple || exit 1
+# Navigate to project (auto-detect from current location)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../" && pwd)"
+cd "$PROJECT_ROOT" || exit 1
+echo "✅ In project directory: $PROJECT_ROOT"
 
 # Pull latest changes
 echo "📥 Pulling latest code..."
 git pull origin development
 
 # Navigate to service directory
-cd platform-service-v2/svcs/mcp-query-service || exit 1
+cd "$PROJECT_ROOT/platform-service-v2/svcs/mcp-query-service" || exit 1
 
 # Rebuild Docker image
 echo "🐳 Building Docker image..."
