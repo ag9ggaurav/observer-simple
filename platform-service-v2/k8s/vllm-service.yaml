@@ -10,10 +10,10 @@ metadata:
   name: vllm-config
   namespace: llm-services
 data:
-  MODEL_NAME: "deepseek-ai/deepseek-coder-6.7b-instruct"
+  MODEL_NAME: "Qwen/Qwen2.5-Coder-7B-Instruct"
   # Alternatives:
   # meta-llama/Meta-Llama-3.1-8B-Instruct
-  # Qwen/Qwen2.5-Coder-7B-Instruct
+  # deepseek-ai/deepseek-coder-6.7b-instruct
 ---
 apiVersion: apps/v1
 kind: Deployment

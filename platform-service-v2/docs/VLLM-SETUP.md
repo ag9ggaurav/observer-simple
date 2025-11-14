@@ -11,6 +11,8 @@ This guide shows how to deploy a **FREE, self-hosted LLM** for the MCP Query Ser
 
 ## Quick Start Options
 
+> **Default configuration:** The Kubernetes manifests now point the MCP Query Service at the cluster-scoped `vllm-service` running **Qwen/Qwen2.5-Coder-7B-Instruct**. If you deploy the standard stack (or apply `k8s/vllm-service.yaml`), the UI immediately uses this self-hosted model. Switch to the CPU manifest or another model by updating `MODEL_NAME` and the `LLM_*` keys in `k8s/mcp-query-service.yaml` if your cluster lacks GPUs.
+
 ### Option 1: CPU-Only (No GPU Required) - EASIEST
 
 **Best for testing, works on any server**

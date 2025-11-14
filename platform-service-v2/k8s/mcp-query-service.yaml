@@ -8,13 +8,11 @@ data:
   PORT: "8082"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
-  # LLM Configuration - Disabled by default (enable after deploying vLLM)
-  LLM_ENABLED: "false"
-  # Uncomment after deploying vLLM with GPU:
-  # LLM_ENABLED: "true"
-  # LLM_BASE_URL: "http://vllm-qwen-service.llm-services.svc.cluster.local:8000/v1"
-  # LLM_MODEL: "Qwen/Qwen2.5-Coder-7B-Instruct"
-  # OPENAI_API_KEY: "EMPTY"
+  # LLM Configuration - defaulted to cluster-hosted vLLM (Qwen 7B)
+  LLM_ENABLED: "true"
+  LLM_BASE_URL: "http://vllm-service.llm-services.svc.cluster.local:8000/v1"
+  LLM_MODEL: "Qwen/Qwen2.5-Coder-7B-Instruct"
+  OPENAI_API_KEY: "EMPTY"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -79,6 +77,21 @@ spec:
             configMapKeyRef:
               name: mcp-query-config
               key: LLM_ENABLED
+        - name: LLM_BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: mcp-query-config
+              key: LLM_BASE_URL
+        - name: LLM_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: mcp-query-config
+              key: LLM_MODEL
+        - name: OPENAI_API_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: mcp-query-config
+              key: OPENAI_API_KEY
         - name: EMAIL_ENABLED
           valueFrom:
             secretKeyRef:
