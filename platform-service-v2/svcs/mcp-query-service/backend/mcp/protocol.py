@@ -179,7 +179,7 @@ class MCPProtocolHandler:
         
         return {
             "protocolVersion": protocol_version,
-            "capabilities": self.capabilities.dict(),
+            "capabilities": self.capabilities.model_dump(),
             "serverInfo": {
                 "name": self.server_name,
                 "version": self.server_version

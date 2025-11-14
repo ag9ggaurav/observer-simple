@@ -430,7 +430,7 @@ async def get_all_alert_history(limit: int = 100, db: Session = Depends(get_db))
 # Model Context Protocol (MCP) Endpoints
 # ============================================================================
 
-@router.post("/mcp", response_model=MCPResponse)
+@router.post("/mcp")
 async def mcp_endpoint(request: MCPRequest, db: Session = Depends(get_db)):
     """
     Model Context Protocol (MCP) endpoint
@@ -468,6 +468,10 @@ async def mcp_endpoint(request: MCPRequest, db: Session = Depends(get_db)):
         
         # Handle MCP request
         response = await mcp_server.handle_request(request)
+        
+        # Ensure response is a dict for JSON serialization
+        if isinstance(response, MCPResponse):
+            return response.model_dump(exclude_none=True)
         return response
     
     except Exception as e:

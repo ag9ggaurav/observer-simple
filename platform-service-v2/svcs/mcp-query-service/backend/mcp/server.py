@@ -53,7 +53,7 @@ class ObservabilityMCPServer(MCPProtocolHandler):
                 name="Prometheus Metrics Catalog",
                 description="Complete list of available Prometheus metrics",
                 mimeType="application/json"
-            ).dict())
+            ).model_dump())
             
             # Add individual metrics as resources (sample first 100)
             for metric in metrics[:100]:
@@ -63,7 +63,7 @@ class ObservabilityMCPServer(MCPProtocolHandler):
                     name=f"Metric: {metric_name}",
                     description=f"Time series data for {metric_name}",
                     mimeType="application/json"
-                ).dict())
+                ).model_dump())
             
             # Add alerts resource
             resources.append(MCPResource(
@@ -71,7 +71,7 @@ class ObservabilityMCPServer(MCPProtocolHandler):
                 name="Active Alerts",
                 description="Currently active alerts",
                 mimeType="application/json"
-            ).dict())
+            ).model_dump())
             
             logger.info(f"Listed {len(resources)} MCP resources")
             return {"resources": resources}
@@ -276,7 +276,7 @@ class ObservabilityMCPServer(MCPProtocolHandler):
         ]
         
         logger.info(f"Listed {len(tools)} MCP tools")
-        return {"tools": [tool.dict() for tool in tools]}
+        return {"tools": [tool.model_dump() for tool in tools]}
     
     async def handle_call_tool(self, params: Dict[str, Any]) -> Dict[str, Any]:
         """Execute tool calls"""
