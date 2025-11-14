@@ -367,6 +367,213 @@ function SystemDiagram() {
         </div>
       </div>
 
+      {/* Service Flow Diagram */}
+      <div className="service-flow-section">
+        <h2>🔄 Service Communication Flow</h2>
+        <div className="service-flow-container">
+          {/* User to Home Service */}
+          <div className="flow-row">
+            <div className="flow-node" style={{ borderColor: '#34495e' }}>
+              <div className="flow-node-icon">👤</div>
+              <div className="flow-node-name">User</div>
+              <div className="flow-node-port">Browser</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">Login Request</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#4CAF50' }}>
+              <div className="flow-node-icon">{services['home-service'].icon}</div>
+              <div className="flow-node-name">{services['home-service'].name}</div>
+              <div className="flow-node-port">:{services['home-service'].port}</div>
+            </div>
+          </div>
+
+          {/* Home Service to Other Services */}
+          <div className="flow-row">
+            <div className="flow-node" style={{ borderColor: '#4CAF50' }}>
+              <div className="flow-node-icon">{services['home-service'].icon}</div>
+              <div className="flow-node-name">{services['home-service'].name}</div>
+              <div className="flow-node-port">Auth Token</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">Authenticated</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#2196F3' }}>
+              <div className="flow-node-icon">{services['smart-observe'].icon}</div>
+              <div className="flow-node-name">{services['smart-observe'].name}</div>
+              <div className="flow-node-port">:{services['smart-observe'].port}</div>
+            </div>
+          </div>
+
+          {/* Smart Observe to Resources */}
+          <div className="flow-row">
+            <div className="flow-node" style={{ borderColor: '#2196F3' }}>
+              <div className="flow-node-icon">{services['smart-observe'].icon}</div>
+              <div className="flow-node-name">{services['smart-observe'].name}</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">PromQL</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#E6522C' }}>
+              <div className="flow-node-icon">{services['prometheus'].icon}</div>
+              <div className="flow-node-name">{services['prometheus'].name}</div>
+              <div className="flow-node-port">:{services['prometheus'].port}</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">SQL</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#336791' }}>
+              <div className="flow-node-icon">{services['postgresql'].icon}</div>
+              <div className="flow-node-name">{services['postgresql'].name}</div>
+              <div className="flow-node-port">:{services['postgresql'].port}</div>
+            </div>
+          </div>
+
+          {/* MCP Query Service Flow */}
+          <div className="flow-row">
+            <div className="flow-node" style={{ borderColor: '#9C27B0' }}>
+              <div className="flow-node-icon">{services['mcp-query'].icon}</div>
+              <div className="flow-node-name">{services['mcp-query'].name}</div>
+              <div className="flow-node-port">MCP Tools</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">Query Metrics</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#E6522C' }}>
+              <div className="flow-node-icon">{services['prometheus'].icon}</div>
+              <div className="flow-node-name">{services['prometheus'].name}</div>
+            </div>
+            <div className="flow-connector">
+              <span className="flow-connector-arrow">→</span>
+              <span className="flow-connector-label">ML Analysis</span>
+            </div>
+            <div className="flow-node" style={{ borderColor: '#9C27B0' }}>
+              <div className="flow-node-icon">🧠</div>
+              <div className="flow-node-name">Anomaly Detection</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* State Transition Diagram */}
+      <div className="state-transition-section">
+        <h2>⚡ OTEL Data Pipeline</h2>
+        <div className="state-container">
+          {/* Layer 1: Collection */}
+          <div className="state-layer" style={{ borderLeftColor: '#00B8D9' }}>
+            <div className="state-layer-title" style={{ color: '#00B8D9' }}>
+              <span>📡</span> Layer 1: Metrics Collection
+            </div>
+            <div className="state-layer-content">
+              <div className="state-node" style={{ borderColor: '#00B8D9', color: '#00B8D9' }}>
+                Applications
+              </div>
+              <span style={{ fontSize: '2em', color: '#00B8D9' }}>→</span>
+              <div className="state-node" style={{ borderColor: '#00B8D9', color: '#00B8D9' }}>
+                OTEL Agent (DaemonSet)
+              </div>
+            </div>
+            <div className="state-description">
+              <strong>Process:</strong> Applications emit metrics/traces → OTEL Agent scrapes metrics from:
+              <ul>
+                <li>kubeletstats (node metrics)</li>
+                <li>Prometheus endpoints (local exporters)</li>
+                <li>Application /metrics endpoints</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="state-arrow-down">↓</div>
+
+          {/* Layer 2: Aggregation */}
+          <div className="state-layer" style={{ borderLeftColor: '#425CC7' }}>
+            <div className="state-layer-title" style={{ color: '#425CC7' }}>
+              <span>🚪</span> Layer 2: Gateway Aggregation
+            </div>
+            <div className="state-layer-content">
+              <div className="state-node" style={{ borderColor: '#425CC7', color: '#425CC7' }}>
+                OTEL Agent
+              </div>
+              <span style={{ fontSize: '2em', color: '#425CC7' }}>→</span>
+              <div className="state-node" style={{ borderColor: '#425CC7', color: '#425CC7' }}>
+                OTEL Gateway
+              </div>
+              <span style={{ fontSize: '2em', color: '#425CC7' }}>→</span>
+              <div className="state-node" style={{ borderColor: '#425CC7', color: '#425CC7' }}>
+                K8s Service Discovery
+              </div>
+            </div>
+            <div className="state-description">
+              <strong>Process:</strong> OTEL Gateway receives OTLP from agents + directly scrapes:
+              <ul>
+                <li>DCGM Exporter (GPU metrics) via <code>nvidia-dcgm-exporter.gpu-operator.svc:9400</code></li>
+                <li>Platform API metrics</li>
+                <li>Other Kubernetes-discovered endpoints</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="state-arrow-down">↓</div>
+
+          {/* Layer 3: Storage */}
+          <div className="state-layer" style={{ borderLeftColor: '#E6522C' }}>
+            <div className="state-layer-title" style={{ color: '#E6522C' }}>
+              <span>🔥</span> Layer 3: Time Series Storage
+            </div>
+            <div className="state-layer-content">
+              <div className="state-node" style={{ borderColor: '#E6522C', color: '#E6522C' }}>
+                OTEL Gateway
+              </div>
+              <span style={{ fontSize: '2em', color: '#E6522C' }}>→</span>
+              <div className="state-node" style={{ borderColor: '#E6522C', color: '#E6522C' }}>
+                Prometheus (Remote Write)
+              </div>
+            </div>
+            <div className="state-description">
+              <strong>Process:</strong> Gateway sends metrics to Prometheus via Remote Write API
+              <ul>
+                <li>15-day retention</li>
+                <li>TSDB storage</li>
+                <li>PromQL query interface</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="state-arrow-down">↓</div>
+
+          {/* Layer 4: Visualization */}
+          <div className="state-layer" style={{ borderLeftColor: '#FF6B00' }}>
+            <div className="state-layer-title" style={{ color: '#FF6B00' }}>
+              <span>📈</span> Layer 4: Query & Visualization
+            </div>
+            <div className="state-layer-content">
+              <div className="state-node" style={{ borderColor: '#2196F3', color: '#2196F3' }}>
+                Smart Observe
+              </div>
+              <div className="state-node" style={{ borderColor: '#9C27B0', color: '#9C27B0' }}>
+                MCP Query
+              </div>
+              <div className="state-node" style={{ borderColor: '#FF6B00', color: '#FF6B00' }}>
+                Grafana
+              </div>
+            </div>
+            <div className="state-description">
+              <strong>Process:</strong> Services query Prometheus for metrics:
+              <ul>
+                <li><strong>Smart Observe:</strong> Metrics metadata, onboarding, cost tracking</li>
+                <li><strong>MCP Query:</strong> AI-powered queries, anomaly detection, alerts</li>
+                <li><strong>Grafana:</strong> Dashboards, visualizations, alerting</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Deployment Info */}
       <div className="deployment-info">
         <h2>🚀 Deployment Architecture</h2>
