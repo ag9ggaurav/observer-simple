@@ -6,6 +6,8 @@ import logging
 
 from .database import Alert, AlertHistory
 from ..clients.prometheus_client import PrometheusClient
+from ..services.gmail_service import GmailEmailService
+from ..config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +16,19 @@ class AlertManager:
     def __init__(self, db: Session, prom_client: PrometheusClient):
         self.db = db
         self.prom_client = prom_client
+        
+        # Initialize email service if enabled
+        self.email_service = None
+        if settings.email_enabled and settings.gmail_address and settings.gmail_app_password:
+            try:
+                self.email_service = GmailEmailService(
+                    sender_email=settings.gmail_address,
+                    app_password=settings.gmail_app_password
+                )
+                logger.info(f"✅ Email service initialized: {settings.gmail_address}")
+            except Exception as e:
+                logger.error(f"❌ Failed to initialize email service: {e}")
+                self.email_service = None
     
     def create_alert(
         self,
@@ -192,6 +207,35 @@ class AlertManager:
                 self.db.add(history)
                 
                 logger.warning(f"🔔 Alert triggered: {alert.name} (value: {current_value})")
+                
+                # Send email notification
+                if self.email_service and alert.notification_channels:
+                    try:
+                        # Filter valid email addresses
+                        email_recipients = [
+                            email for email in alert.notification_channels 
+                            if '@' in email
+                        ]
+                        
+                        if email_recipients:
+                            email_sent = self.email_service.send_alert_email(
+                                alert_name=alert.name,
+                                metric=alert.metric,
+                                current_value=current_value,
+                                threshold=condition.get("value"),
+                                operator=condition.get("operator", ">"),
+                                severity=alert.severity,
+                                timestamp=alert.triggered_at.isoformat() if alert.triggered_at else datetime.now().isoformat(),
+                                recipients=email_recipients,
+                                dashboard_url="http://10.7.254.20:30082/alerts"
+                            )
+                            
+                            if email_sent:
+                                logger.info(f"📧 Alert email sent to {len(email_recipients)} recipient(s)")
+                            else:
+                                logger.error(f"❌ Failed to send alert email")
+                    except Exception as e:
+                        logger.error(f"❌ Email notification error: {e}")
             
             elif not triggered and alert.status == 'triggered':
                 alert.status = 'resolved'

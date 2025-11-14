@@ -77,6 +77,26 @@ spec:
             configMapKeyRef:
               name: mcp-query-config
               key: LLM_ENABLED
+        - name: EMAIL_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: EMAIL_ENABLED
+        - name: EMAIL_PROVIDER
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: EMAIL_PROVIDER
+        - name: GMAIL_ADDRESS
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: GMAIL_ADDRESS
+        - name: GMAIL_APP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: GMAIL_APP_PASSWORD
         resources:
           requests:
             memory: "128Mi"

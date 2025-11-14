@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     # Alert Settings
     alert_check_interval: int = int(os.getenv("ALERT_CHECK_INTERVAL", "60"))
     
+    # Email Configuration
+    email_enabled: bool = os.getenv("EMAIL_ENABLED", "false").lower() == "true"
+    email_provider: str = os.getenv("EMAIL_PROVIDER", "gmail")
+    gmail_address: Optional[str] = os.getenv("GMAIL_ADDRESS")
+    gmail_app_password: Optional[str] = os.getenv("GMAIL_APP_PASSWORD")
+    
     class Config:
         env_file = ".env"
         case_sensitive = False
