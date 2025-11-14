@@ -1,4 +1,4 @@
-# 🌟 Gruve Observability Platform# 🌟 Gruve Observability Platform# Custom Metrics Infrastructure Platform
+# 🌟 Gruve Observability Platform# 🌟 Gruve Observability Platform# 🌟 Gruve Observability Platform# Custom Metrics Infrastructure Platform
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)> **A production-ready Kubernetes-native observability platform with AI-powered metrics analysis, smart onboarding, and comprehensive visualization.**A comprehensive metrics infrastructure solution with conditional Prometheus/Grafana deployment and a metrics onboarding platform with cost estimation.
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)> **A production-ready Kubernetes-native observability platform with AI-powered metrics analysis, smart onboarding, and comprehensive visualization.**
 
 [![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go&logoColor=white)](https://golang.org/)
 
@@ -14,7 +14,7 @@
 
 [![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)## 🏗️ Architecture
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)> **A production-ready Kubernetes-native observability platform with AI-powered metrics analysis, smart onboarding, and comprehensive visualization.**A comprehensive metrics infrastructure solution with conditional Prometheus/Grafana deployment and a metrics onboarding platform with cost estimation.
 
 ---
 
@@ -22,447 +22,912 @@
 
 ## 📑 Table of Contents
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org/)This repository contains two main components:
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org/)
 
 - [Overview](#-overview)
 
-- [Architecture](#-architecture)[![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+- [Quick Start](#-quick-start)[![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 
-- [Features](#-features)
+- [Architecture](#-architecture)
 
-- [Quick Start](#-quick-start)[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)### 1. Infrastructure (Helm Chart)
+- [Features](#-features)[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.24+-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)## 🏗️ Architecture
 
 - [Services](#-services)
 
-- [Deployment](#-deployment)- **OpenTelemetry Collectors**: Agent (DaemonSet) + Gateway (Deployment)
+- [Deployment](#-deployment)---
 
 - [Operations](#-operations)
 
-- [Development](#-development)---- **Prometheus**: Optional metrics storage with auto-discovery
+- [Development](#-development)[![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go&logoColor=white)](https://golang.org/)
 
 - [Troubleshooting](#-troubleshooting)
 
-- **Grafana**: Optional visualization with pre-configured dashboards
+## 📑 Table of Contents
 
 ---
 
-## 📑 Table of Contents- **Conditional Deployment**: Use existing Prometheus/Grafana or deploy new instances
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org/)This repository contains two main components:
 
 ## 🎯 Overview
 
+- [Overview](#-overview)
 
+The **Gruve Observability Platform** is a comprehensive monitoring solution that combines:
 
-The **Gruve Observability Platform** is a comprehensive monitoring solution combining:
-
-- [Overview](#-overview)### 2. Platform Service
+- [Architecture](#-architecture)[![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 
 - **Smart Metrics Onboarding** - Streamline metrics discovery and management
 
-- **AI-Powered Analysis** - Model Context Protocol (MCP) with anomaly detection- [Architecture](#-architecture)- **Backend API** (Golang): REST API for metrics onboarding, cost calculation, team/service management
+- **AI-Powered Analysis** - Model Context Protocol (MCP) with anomaly detection- [Features](#-features)
 
 - **Real-time Visualization** - Grafana dashboards with custom metrics
 
-- **Cost Management** - Track and estimate observability costs- [Features](#-features)- **Frontend UI** (React): Admin portal for metrics management with cost estimation
+- **Cost Management** - Track and estimate observability costs- [Quick Start](#-quick-start)[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)### 1. Infrastructure (Helm Chart)
 
 - **GPU Monitoring** - NVIDIA DCGM integration
 
-- **OpenTelemetry** - Industry-standard telemetry collection- [Quick Start](#-quick-start)
+- **OpenTelemetry Integration** - Industry-standard telemetry collection- [Services](#-services)
 
 
 
-### 🏆 Key Features- [Services](#-services)## 📁 Repository Structure
+### 🏆 Key Features- [Deployment](#-deployment)- **OpenTelemetry Collectors**: Agent (DaemonSet) + Gateway (Deployment)
 
 
+
+✅ **MCP Protocol Implementation** - Native Anthropic MCP support  - [Operations](#-operations)
+
+✅ **ML-Based Anomaly Detection** - Isolation Forest, Prophet, Z-Score algorithms  
+
+✅ **Metrics Lifecycle Management** - Full onboarding, approval, and deprecation workflow  - [Development](#-development)---- **Prometheus**: Optional metrics storage with auto-discovery
+
+✅ **Multi-Tenant Ready** - Team and project-based metric organization  
+
+✅ **GPU-Aware** - Built-in NVIDIA GPU monitoring via DCGM  - [Troubleshooting](#-troubleshooting)
+
+
+
+---- **Grafana**: Optional visualization with pre-configured dashboards
+
+
+
+## 🚀 Quick Start---
+
+
+
+### Step 0: Connect to VPN (Required)## 📑 Table of Contents- **Conditional Deployment**: Use existing Prometheus/Grafana or deploy new instances
+
+
+
+**⚠️ IMPORTANT**: You must connect to the VPN before accessing any platform services.## 🎯 Overview
+
+
+
+1. **Open Cisco AnyConnect Secure Mobility Client**
+
+2. **Select VPN Profile**: New Jersey VPN
+
+3. **Enter your credentials** and click ConnectThe **Gruve Observability Platform** is a comprehensive monitoring solution combining:
+
+4. **Wait for "Connected" status**
+
+5. **Verify connectivity**:- [Overview](#-overview)### 2. Platform Service
+
+   ```bash
+
+   ping 10.7.254.20- **Smart Metrics Onboarding** - Streamline metrics discovery and management
+
+   ```
+
+- **AI-Powered Analysis** - Model Context Protocol (MCP) with anomaly detection- [Architecture](#-architecture)- **Backend API** (Golang): REST API for metrics onboarding, cost calculation, team/service management
+
+✅ Once the ping succeeds, you can proceed to access the platform.
+
+- **Real-time Visualization** - Grafana dashboards with custom metrics
+
+### Step 1: Access Platform Services
+
+- **Cost Management** - Track and estimate observability costs- [Features](#-features)- **Frontend UI** (React): Admin portal for metrics management with cost estimation
+
+Once connected to VPN, access the services at:
+
+- **GPU Monitoring** - NVIDIA DCGM integration
+
+| Service | URL | Default Credentials |
+
+|---------|-----|---------------------|- **OpenTelemetry** - Industry-standard telemetry collection- [Quick Start](#-quick-start)
+
+| **Home Service** | http://10.7.254.20:30080 | admin / admin |
+
+| **Smart Observe** | http://10.7.254.20:30081 | (use token from home) |
+
+| **MCP Query** | http://10.7.254.20:30082 | (use token from home) |
+
+| **Grafana** | http://10.7.254.20:30083 | admin / admin |### 🏆 Key Features- [Services](#-services)## 📁 Repository Structure
+
+| **System Diagram** | http://10.7.254.20:30080/system-diagram | - |
+
+
+
+### Step 2: Login to Home Service
 
 ✅ **MCP Protocol** - Native Anthropic MCP support  - [Deployment](#-deployment)
 
-✅ **ML Anomaly Detection** - Isolation Forest, Prophet, Z-Score  
+1. Navigate to http://10.7.254.20:30080
 
-✅ **Metrics Lifecycle** - Full onboarding, approval, deprecation workflow  - [Operations](#-operations)```
+2. Click "Login"✅ **ML Anomaly Detection** - Isolation Forest, Prophet, Z-Score  
+
+3. Enter credentials: `admin` / `admin`
+
+4. You'll receive a JWT token automatically✅ **Metrics Lifecycle** - Full onboarding, approval, deprecation workflow  - [Operations](#-operations)```
+
+5. Use the service catalog to navigate to other services
 
 ✅ **Multi-Tenant** - Team and project-based organization  
 
+### Step 3: Verify Deployment (For Administrators)
+
 ✅ **GPU-Aware** - Built-in NVIDIA GPU monitoring  - [Development](#-development)observe-simple-helm/
 
+```bash
+
+# Clone repository
+
+git clone https://github.com/ag9ggaurav/observer-simple.git
+
+cd observer-simple---- [API Documentation](#-api-documentation)├── helm/                          # Infrastructure Helm chart
 
 
----- [API Documentation](#-api-documentation)├── helm/                          # Infrastructure Helm chart
 
+# Check pod status
 
+kubectl get pods -n platform-services
 
 ## 🏗️ Architecture- [Troubleshooting](#-troubleshooting)│   ├── Chart.yaml
 
+# Test all services
 
+./scripts/testing/test-services.sh
+
+```
 
 ### System Topology│   ├── values.yaml               # Configuration
 
+---
 
+
+
+## 🏗️ Architecture
 
 ```---│   └── templates/
 
+### System Topology
+
 ┌──────────────┐         ┌───────────────┐         ┌──────────────┐
 
-│   Browser    │────────▶│  Home Service │────────▶│   Backend    ││       ├── namespace.yaml
+```
 
-│              │  Auth   │  (30080)      │  API    │   Services   │
+┌──────────────┐         ┌───────────────┐         ┌──────────────┐│   Browser    │────────▶│  Home Service │────────▶│   Backend    ││       ├── namespace.yaml
 
-└──────────────┘         └───────────────┘         └──────────────┘## 🎯 Overview│       ├── rbac.yaml
+│   Browser    │────────▶│  Home Service │────────▶│   Backend    │
 
-                                │
+│              │  Auth   │  (30080)      │  API    │   Services   ││              │  Auth   │  (30080)      │  API    │   Services   │
 
-                    ┌───────────┼───────────┐│       ├── otel-agent-daemonset.yaml
+└──────────────┘         └───────────────┘         └──────────────┘
 
-                    ▼           ▼           ▼
+                                │└──────────────┘         └───────────────┘         └──────────────┘## 🎯 Overview│       ├── rbac.yaml
 
-            ┌──────────┐  ┌──────────┐  ┌──────────┐The **Gruve Observability Platform** is a comprehensive monitoring solution that combines:│       ├── otel-gateway-deployment.yaml
+                    ┌───────────┼───────────┐
 
-            │  Smart   │  │   MCP    │  │ Grafana  │
+                    ▼           ▼           ▼                                │
 
-            │ Observe  │  │  Query   │  │ (30083)  ││       ├── prometheus-deployment.yaml    # Conditional
+            ┌──────────┐  ┌──────────┐  ┌──────────┐
 
-            │ (30081)  │  │ (30082)  │  │          │
+            │  Smart   │  │   MCP    │  │ Grafana  │                    ┌───────────┼───────────┐│       ├── otel-agent-daemonset.yaml
 
-            └──────────┘  └──────────┘  └──────────┘- **Smart Metrics Onboarding** - Streamline metrics discovery and management│       ├── grafana-deployment.yaml       # Conditional
+            │ Observe  │  │  Query   │  │ (30083)  │
 
-                    │           │           │
+            │ (30081)  │  │ (30082)  │  │          │                    ▼           ▼           ▼
 
-                    └───────────┼───────────┘- **AI-Powered Analysis** - Model Context Protocol (MCP) integration with anomaly detection│       ├── platform-api-deployment.yaml  # Backend + Frontend
+            └──────────┘  └──────────┘  └──────────┘
 
-                                ▼
+                    │           │           │            ┌──────────┐  ┌──────────┐  ┌──────────┐The **Gruve Observability Platform** is a comprehensive monitoring solution that combines:│       ├── otel-gateway-deployment.yaml
 
-                        ┌──────────────┐- **Real-time Visualization** - Grafana dashboards with custom metrics│       ├── services.yaml
+                    └───────────┼───────────┘
 
-                        │  Prometheus  │
+                                ▼            │  Smart   │  │   MCP    │  │ Grafana  │
+
+                        ┌──────────────┐
+
+                        │  Prometheus  │            │ Observe  │  │  Query   │  │ (30083)  ││       ├── prometheus-deployment.yaml    # Conditional
+
+                        │   (9090)     │
+
+                        └──────────────┘            │ (30081)  │  │ (30082)  │  │          │
+
+                                ▲
+
+                                │            └──────────┘  └──────────┘  └──────────┘- **Smart Metrics Onboarding** - Streamline metrics discovery and management│       ├── grafana-deployment.yaml       # Conditional
+
+                        ┌──────────────┐
+
+                        │ OTEL Gateway │                    │           │           │
+
+                        │   (4317)     │
+
+                        └──────────────┘                    └───────────┼───────────┘- **AI-Powered Analysis** - Model Context Protocol (MCP) integration with anomaly detection│       ├── platform-api-deployment.yaml  # Backend + Frontend
+
+                                ▲
+
+                                │                                ▼
+
+                        ┌──────────────┐
+
+                        │ OTEL Agents  │                        ┌──────────────┐- **Real-time Visualization** - Grafana dashboards with custom metrics│       ├── services.yaml
+
+                        │ (DaemonSet)  │
+
+                        └──────────────┘                        │  Prometheus  │
+
+```
 
                         │   (9090)     │- **Cost Management** - Track and estimate observability costs│       └── hpa.yaml
 
+### Component Stack
+
                         └──────────────┘
 
-                                ▲- **GPU Monitoring** - NVIDIA DCGM integration for GPU metrics├── platform-service/              # Metrics onboarding application
+| Layer | Components | Purpose |
 
-                                │
+|-------|------------|---------|                                ▲- **GPU Monitoring** - NVIDIA DCGM integration for GPU metrics├── platform-service/              # Metrics onboarding application
 
-                        ┌──────────────┐- **OpenTelemetry Integration** - Industry-standard telemetry collection│   ├── backend/                   # Golang REST API
+| **Frontend** | React 18, React Router | User interfaces |
 
-                        │ OTEL Gateway │
+| **Backend** | Go (Gin), Python (FastAPI) | REST APIs, business logic |                                │
+
+| **Data Collection** | OTEL Agent, OTEL Gateway | Metrics aggregation |
+
+| **Storage** | Prometheus, PostgreSQL 15 | Time series + relational data |                        ┌──────────────┐- **OpenTelemetry Integration** - Industry-standard telemetry collection│   ├── backend/                   # Golang REST API
+
+| **Visualization** | Grafana, Custom Dashboards | Metrics visualization |
+
+| **AI/ML** | Scikit-learn, Prophet, MCP | Anomaly detection |                        │ OTEL Gateway │
+
+| **Infrastructure** | Kubernetes, Docker | Container orchestration |
 
                         │   (4317)     ││   │   ├── main.go
 
+---
+
                         └──────────────┘
+
+## ✨ Features
 
                                 ▲### 🏆 Key Differentiators│   │   ├── auth.go
 
-                                │
+### 🏠 Home Service (Port 30080)
 
-                        ┌──────────────┐│   │   ├── handlers.go
+- 🔐 **JWT Authentication** - Secure token-based auth                                │
+
+- 🎨 **Service Catalog** - Central service discovery
+
+- 📊 **System Diagram** - Interactive architecture visualization                        ┌──────────────┐│   │   ├── handlers.go
+
+- 🚀 **Modern UI** - Rocket-themed responsive design
 
                         │ OTEL Agents  │
 
-                        │ (DaemonSet)  │✅ **MCP Protocol Implementation** - First observability platform with native Anthropic MCP support  │   │   ├── go.mod
+### 📊 Smart Observe Service (Port 30081)
 
-                        └──────────────┘
+- 📝 **Metrics Onboarding** - Guided metric registration                        │ (DaemonSet)  │✅ **MCP Protocol Implementation** - First observability platform with native Anthropic MCP support  │   │   ├── go.mod
 
-```✅ **ML-Based Anomaly Detection** - Isolation Forest, Prophet, Z-Score algorithms  │   │   └── Dockerfile
+- 💰 **Cost Estimation** - Real-time observability cost calculation
+
+- 👥 **Team Management** - Multi-tenant organization                        └──────────────┘
+
+- 🏷️ **Tagging & Metadata** - Rich metric classification
+
+- ⚖️ **Approval Workflow** - Controlled metric lifecycle```✅ **ML-Based Anomaly Detection** - Isolation Forest, Prophet, Z-Score algorithms  │   │   └── Dockerfile
+
+- 🔍 **Discovery** - Automatic Prometheus metric discovery
 
 
 
----✅ **Metrics Lifecycle Management** - Full onboarding, approval, and deprecation workflow  │   ├── frontend/                  # React UI
+### 🤖 MCP Query Service (Port 30082)
 
+- 🧠 **AI-Powered Queries** - Model Context Protocol integration---✅ **Metrics Lifecycle Management** - Full onboarding, approval, and deprecation workflow  │   ├── frontend/                  # React UI
 
+- 📈 **PromQL Interface** - Advanced Prometheus querying
 
-## ✨ Features✅ **Multi-Tenant Ready** - Team and project-based metric organization  │   │   ├── src/
+- ⚠️ **Anomaly Detection** - ML-based anomaly identification (Isolation Forest, Prophet, Z-Score)
 
+- 🚨 **Alert Management** - Create and manage alerts
 
+- 🛠️ **5 MCP Tools**:## ✨ Features✅ **Multi-Tenant Ready** - Team and project-based metric organization  │   │   ├── src/
 
-### 🏠 Home Service✅ **GPU-Aware** - Built-in NVIDIA GPU monitoring via DCGM  │   │   │   ├── App.js
+  - `query_metrics` - Execute PromQL queries
+
+  - `detect_anomalies` - Run anomaly detection
+
+  - `create_alert` - Configure alerts
+
+  - `list_alerts` - View all alerts### 🏠 Home Service✅ **GPU-Aware** - Built-in NVIDIA GPU monitoring via DCGM  │   │   │   ├── App.js
+
+  - `check_alert` - Verify alert status
 
 - 🔐 JWT Authentication
 
-- 🎨 Service Catalog│   │   │   ├── api.js
+### 📈 Grafana Integration (Port 30083)
 
-- 📊 Interactive System Diagram
+- 📊 Pre-configured dashboards- 🎨 Service Catalog│   │   │   ├── api.js
+
+- 🔗 Prometheus data source
+
+- 🎨 Custom metrics visualization- 📊 Interactive System Diagram
+
+- 🚨 Alert notifications
 
 - 🚀 Modern UI---│   │   │   ├── components/
 
+---
 
+
+
+## 🛠️ Services
 
 ### 📊 Smart Observe│   │   │   │   ├── Header.js
 
-- 📝 Metrics Onboarding
+### Home Service
+
+**Technology**: Go + Gin, React  - 📝 Metrics Onboarding
+
+**Purpose**: Authentication, service discovery, system visualization
 
 - 💰 Cost Estimation## 🏗️ Architecture│   │   │   │   └── Navigation.js
 
-- 👥 Team Management
+**API Endpoints**:
 
-- ⚖️ Approval Workflow│   │   │   └── pages/
+```- 👥 Team Management
 
+POST   /api/v1/auth/login      # User login
 
+POST   /api/v1/auth/logout     # User logout- ⚖️ Approval Workflow│   │   │   └── pages/
+
+GET    /api/v1/services        # List all services
+
+GET    /health                 # Health check
+
+```
 
 ### 🤖 MCP Query### System Topology│   │   │       ├── LoginPage.js
 
-- 🧠 AI-Powered Queries
+### Smart Observe Service
+
+**Technology**: Go + Gin, React, PostgreSQL  - 🧠 AI-Powered Queries
+
+**Purpose**: Metrics lifecycle management, cost tracking
 
 - 📈 PromQL Interface│   │   │       ├── Dashboard.js
 
-- ⚠️ ML Anomaly Detection
+**API Endpoints**:
 
-- 🚨 Alert Management```│   │   │       ├── MetricsOnboarding.js
+```- ⚠️ ML Anomaly Detection
+
+GET    /api/v1/metrics                # List all metrics
+
+POST   /api/v1/metrics                # Create metric- 🚨 Alert Management```│   │   │       ├── MetricsOnboarding.js
+
+GET    /api/v1/metrics/:id            # Get metric details
+
+PUT    /api/v1/metrics/:id            # Update metric
+
+DELETE /api/v1/metrics/:id            # Delete metric
+
+POST   /api/v1/metrics/onboard        # Onboard new metric---┌──────────────┐         ┌───────────────┐         ┌──────────────┐│   │   │       └── MetricsList.js
+
+GET    /api/v1/metrics/:id/cost       # Calculate cost
+
+GET    /api/v1/teams                  # List teams
+
+GET    /api/v1/projects               # List projects
+
+```## 🚀 Quick Start│   Browser    │────────▶│  Home Service │────────▶│   Backend    ││   │   ├── package.json
 
 
 
----┌──────────────┐         ┌───────────────┐         ┌──────────────┐│   │   │       └── MetricsList.js
+### MCP Query Service
+
+**Technology**: Python + FastAPI, React, SQLAlchemy  
+
+**Purpose**: AI-powered queries, anomaly detection, MCP protocol### Prerequisites│              │  Auth   │  (30080)      │  API    │   Services   ││   │   ├── Dockerfile
 
 
 
-## 🚀 Quick Start│   Browser    │────────▶│  Home Service │────────▶│   Backend    ││   │   ├── package.json
+**API Endpoints**:
 
+```
 
+POST   /api/v1/mcp                    # MCP JSON-RPC endpoint- Kubernetes cluster (1.24+)└──────────────┘         └───────────────┘         └──────────────┘│   │   └── nginx.conf
 
-### Prerequisites│              │  Auth   │  (30080)      │  API    │   Services   ││   │   ├── Dockerfile
+GET    /api/v1/mcp/info               # MCP server capabilities
 
+POST   /api/v1/query                  # PromQL query execution- kubectl configured
 
+POST   /api/v1/anomaly/detect         # Run anomaly detection
 
-- Kubernetes cluster (1.24+)└──────────────┘         └───────────────┘         └──────────────┘│   │   └── nginx.conf
+POST   /api/v1/alerts                 # Create alert- Docker or containerd runtime                                ││   └── docker-compose.yaml       # Local development
 
-- kubectl configured
+GET    /api/v1/alerts                 # List alerts
 
-- Docker or containerd runtime                                ││   └── docker-compose.yaml       # Local development
+GET    /health                        # Health check- **🔒 VPN Access**: Cisco AnyConnect (New Jersey VPN)
 
-- **🔒 VPN Access**: Cisco AnyConnect (New Jersey VPN)
+```
 
                     ┌───────────┼───────────┐├── configs/                       # OTel configurations
 
+---
+
 ### Step 0: Connect to VPN
+
+## 📦 Deployment
 
                     ▼           ▼           ▼│   ├── otel-agent-config.yaml
 
+### Prerequisites for Deployment
+
 **⚠️ Required Before Access**: You must connect to the VPN to access platform services.
 
-            ┌──────────┐  ┌──────────┐  ┌──────────┐│   ├── otel-gateway-config.yaml
+- Kubernetes cluster (1.24+)
 
-1. Open **Cisco AnyConnect Secure Mobility Client**
+- kubectl configured            ┌──────────┐  ┌──────────┐  ┌──────────┐│   ├── otel-gateway-config.yaml
 
-2. Connect to: **New Jersey VPN**            │  Smart   │  │   MCP    │  │ Grafana  ││   └── filter-rules.yaml
+- Docker or containerd runtime
 
-3. Enter your VPN credentials
+- VPN access to cluster1. Open **Cisco AnyConnect Secure Mobility Client**
 
-4. Wait for "Connected" status            │ Observe  │  │  Query   │  │ (30083)  │└── docs/                          # Documentation
 
-5. Verify: `ping 10.7.254.20`
 
-            │ (30081)  │  │ (30082)  │  │          │    ├── deployment.md
+### Rebuild All Services2. Connect to: **New Jersey VPN**            │  Smart   │  │   MCP    │  │ Grafana  ││   └── filter-rules.yaml
 
-✅ Once VPN is connected, proceed with the steps below.
 
-            └──────────┘  └──────────┘  └──────────┘    ├── configuration.md
 
-### Step 1: Clone Repository
-
-                    │           │           │    └── examples.md
-
-```bash
-
-git clone https://github.com/ag9ggaurav/observer-simple.git                    └───────────┼───────────┘```
-
-cd observer-simple
-
-```                                ▼
-
-
-
-### Step 2: Deploy Services                        ┌──────────────┐## 🚀 Quick Start
-
-
-
-```bash                        │  Prometheus  │
-
-cd platform-service-v2/k8s
-
-kubectl apply -f namespace.yaml                        │   (9090)     │### Prerequisites
-
-kubectl apply -f .
-
-                        └──────────────┘- Kubernetes cluster (1.24+)
-
-# Wait for pods
-
-kubectl wait --for=condition=ready pod -n platform-services --all --timeout=300s                                ▲- Helm 3.x
-
-```
-
-                                │- kubectl configured
-
-### Step 3: Access Services
-
-                        ┌──────────────┐- Docker (for local development)
-
-| Service | URL | Credentials |
-
-|---------|-----|-------------|                        │ OTEL Gateway │
-
-| Home Service | http://10.7.254.20:30080 | admin / admin |
-
-| Smart Observe | http://10.7.254.20:30081 | (authenticated) |                        │   (4317)     │### Option 1: Deploy Everything (New Installation)
-
-| MCP Query | http://10.7.254.20:30082 | (authenticated) |
-
-| Grafana | http://10.7.254.20:30083 | admin / admin |                        └──────────────┘
-
-| System Diagram | http://10.7.254.20:30080/system-diagram | - |
-
-                                ▲```bash
-
-### Step 4: Verify
-
-                                │# Deploy infrastructure + platform service
-
-```bash
-
-kubectl get pods -n platform-services                        ┌──────────────┐helm install custom-metrics ./helm \
-
-./scripts/testing/test-services.sh
-
-```                        │ OTEL Agents  │  --namespace custom-metrics \
-
-
-
----                        │ (DaemonSet)  │  --create-namespace \
-
-
-
-## 🛠️ Services                        └──────────────┘  --set deployPrometheus=true \
-
-
-
-### Home Service (30080)```  --set deployGrafana=true
-
-**Tech**: Go + Gin, React
-
-```
-
-**Endpoints**:
-
-```### 📦 Component Stack
-
-POST /api/v1/auth/login
-
-GET  /api/v1/services### Option 2: Use Existing Prometheus/Grafana
-
-GET  /health
-
-```| Layer | Components | Purpose |
-
-
-
-### Smart Observe (30081)|-------|-----------|---------|```bash
-
-**Tech**: Go + Gin, React, PostgreSQL
-
-| **Frontend** | React 18, React Router | User interfaces for all services |helm install custom-metrics ./helm \
-
-**Endpoints**:
-
-```| **Backend** | Go (Gin), Python (FastAPI) | REST APIs, business logic |  --namespace custom-metrics \
-
-GET    /api/v1/metrics
-
-POST   /api/v1/metrics| **Data Collection** | OTEL Agent, OTEL Gateway | Metrics aggregation and forwarding |  --create-namespace \
-
-GET    /api/v1/teams
-
-GET    /api/v1/projects| **Storage** | Prometheus, PostgreSQL 15 | Time series + relational data |  --set deployPrometheus=false \
-
-```
-
-| **Visualization** | Grafana, Custom Dashboards | Metrics visualization |  --set deployGrafana=false \
-
-### MCP Query (30082)
-
-**Tech**: Python + FastAPI, React| **AI/ML** | Scikit-learn, Prophet, MCP | Anomaly detection, AI integration |  --set existingPrometheus.enabled=true \
-
-
-
-**Endpoints**:| **Infrastructure** | Kubernetes, Docker | Container orchestration |  --set existingPrometheus.service.name=prometheus-server \
-
-```
-
-POST /api/v1/mcp  --set existingPrometheus.service.namespace=monitoring \
-
-GET  /api/v1/mcp/info
-
-POST /api/v1/query---  --set existingGrafana.enabled=true \
-
-POST /api/v1/anomaly/detect
-
-```  --set existingGrafana.service.name=grafana \
-
-
-
----## ✨ Features  --set existingGrafana.service.namespace=monitoring
-
-
-
-## 📦 Deployment```
-
-
-
-### Rebuild All Services### 🏠 Home Service
-
-
-
-```bash- 🔐 **JWT Authentication** - Secure token-based auth## 🔧 Platform Service - Local Development
+```bash3. Enter your VPN credentials
 
 ./scripts/deployment/rebuild-all-services.sh
 
-```- 🎨 **Service Catalog** - Central service discovery
+```4. Wait for "Connected" status            │ Observe  │  │  Query   │  │ (30083)  │└── docs/                          # Documentation
 
 
 
-### Cleanup & Restart- 📊 **System Diagram** - Interactive architecture visualization### Using Docker Compose
+This script:5. Verify: `ping 10.7.254.20`
+
+1. Builds Docker images for all services
+
+2. Loads images into containerd (k8s.io namespace)            │ (30081)  │  │ (30082)  │  │          │    ├── deployment.md
+
+3. Force deletes existing pods
+
+4. Waits for new pods to be ready✅ Once VPN is connected, proceed with the steps below.
+
+5. Displays service URLs
+
+            └──────────┘  └──────────┘  └──────────┘    ├── configuration.md
+
+### Cleanup & Restart
+
+### Step 1: Clone Repository
+
+```bash
+
+./scripts/maintenance/cleanup-and-restart.sh                    │           │           │    └── examples.md
+
+```
+
+```bash
+
+This script:
+
+1. Force deletes all pods in platform-services namespacegit clone https://github.com/ag9ggaurav/observer-simple.git                    └───────────┼───────────┘```
+
+2. Removes old Docker containers and images
+
+3. Cleans up containerd containers and imagescd observer-simple
+
+4. Restarts all deployments
+
+5. Waits for pods to be ready```                                ▼
 
 
 
-```bash- 🚀 **Rocket-themed UI** - Modern, responsive design
-
-./scripts/maintenance/cleanup-and-restart.sh
-
-``````bash
+### Test Services
 
 
 
-### Test Services### 📊 Smart Observe Servicecd platform-service
-
-
-
-```bash- 📝 **Metrics Onboarding** - Guided metric registration
+```bash### Step 2: Deploy Services                        ┌──────────────┐## 🚀 Quick Start
 
 ./scripts/testing/test-services.sh
 
-```- 💰 **Cost Estimation** - Real-time observability cost calculation# Build and start services
+```
 
 
 
----- 👥 **Team Management** - Multi-tenant organizationdocker-compose up --build
+---```bash                        │  Prometheus  │
 
 
 
-## 🔧 Operations- 🏷️ **Tagging & Metadata** - Rich metric classification
+## 🔧 Operationscd platform-service-v2/k8s
 
 
 
-### Monitoring- ⚖️ **Approval Workflow** - Controlled metric lifecycle# Access the application
+### Monitoringkubectl apply -f namespace.yaml                        │   (9090)     │### Prerequisites
 
 
 
-```bash- 🔍 **Discovery** - Automatic Prometheus metric discovery# Frontend: http://localhost:3000
+```bashkubectl apply -f .
 
-# Pod status
+# Check pod status
 
-kubectl get pods -n platform-services# Backend API: http://localhost:8080
+kubectl get pods -n platform-services                        └──────────────┘- Kubernetes cluster (1.24+)
 
 
 
-# Logs### 🤖 MCP Query Service```
+# View logs# Wait for pods
+
+kubectl logs -l app=home-service -n platform-services --tail=100
+
+kubectl logs -l app=smart-observe-service -n platform-services --tail=100kubectl wait --for=condition=ready pod -n platform-services --all --timeout=300s                                ▲- Helm 3.x
+
+kubectl logs -l app=mcp-query-service -n platform-services --tail=100
+
+```
+
+# Check events
+
+kubectl get events -n platform-services --sort-by='.lastTimestamp'                                │- kubectl configured
+
+```
+
+### Step 3: Access Services
+
+### Scaling
+
+                        ┌──────────────┐- Docker (for local development)
+
+```bash
+
+# Scale deployment| Service | URL | Credentials |
+
+kubectl scale deployment/home-service -n platform-services --replicas=3
+
+|---------|-----|-------------|                        │ OTEL Gateway │
+
+# Auto-scaling (HPA)
+
+kubectl autoscale deployment/home-service \| Home Service | http://10.7.254.20:30080 | admin / admin |
+
+  -n platform-services \
+
+  --cpu-percent=70 \| Smart Observe | http://10.7.254.20:30081 | (authenticated) |                        │   (4317)     │### Option 1: Deploy Everything (New Installation)
+
+  --min=2 \
+
+  --max=10| MCP Query | http://10.7.254.20:30082 | (authenticated) |
+
+```
+
+| Grafana | http://10.7.254.20:30083 | admin / admin |                        └──────────────┘
+
+### Database Operations
+
+| System Diagram | http://10.7.254.20:30080/system-diagram | - |
+
+```bash
+
+# Access PostgreSQL                                ▲```bash
+
+kubectl exec -it -n platform-services deployment/postgresql -- psql -U observe -d observe_db
+
+### Step 4: Verify
+
+# Backup database
+
+kubectl exec -n platform-services deployment/postgresql -- \                                │# Deploy infrastructure + platform service
+
+  pg_dump -U observe observe_db > backup.sql
+
+```bash
+
+# Restore database
+
+cat backup.sql | kubectl exec -i -n platform-services deployment/postgresql -- \kubectl get pods -n platform-services                        ┌──────────────┐helm install custom-metrics ./helm \
+
+  psql -U observe observe_db
+
+```./scripts/testing/test-services.sh
+
+
+
+---```                        │ OTEL Agents  │  --namespace custom-metrics \
+
+
+
+## 💻 Development
+
+
+
+### Local Development Setup---                        │ (DaemonSet)  │  --create-namespace \
+
+
+
+```bash
+
+# Start local dev environment
+
+./scripts/development/dev-setup.sh## 🛠️ Services                        └──────────────┘  --set deployPrometheus=true \
+
+```
+
+
+
+**Access Local Services**:
+
+- Home: http://localhost:30080### Home Service (30080)```  --set deployGrafana=true
+
+- Smart Observe: http://localhost:30081
+
+- MCP Query: http://localhost:30082**Tech**: Go + Gin, React
+
+- PostgreSQL: localhost:5432
+
+```
+
+### Building Docker Images
+
+**Endpoints**:
+
+```bash
+
+cd platform-service-v2```### 📦 Component Stack
+
+
+
+# Build home-servicePOST /api/v1/auth/login
+
+docker build -t home-service:latest -f svcs/home-service/Dockerfile .
+
+GET  /api/v1/services### Option 2: Use Existing Prometheus/Grafana
+
+# Build smart-observe-service
+
+docker build -t smart-observe-service:latest -f svcs/smart-observe-service/Dockerfile .GET  /health
+
+
+
+# Build mcp-query-service```| Layer | Components | Purpose |
+
+docker build -t mcp-query-service:latest -f svcs/mcp-query-service/Dockerfile .
+
+```
+
+
+
+---### Smart Observe (30081)|-------|-----------|---------|```bash
+
+
+
+## 🐛 Troubleshooting**Tech**: Go + Gin, React, PostgreSQL
+
+
+
+### VPN Connection Issues| **Frontend** | React 18, React Router | User interfaces for all services |helm install custom-metrics ./helm \
+
+
+
+**Problem**: Cannot access services at 10.7.254.20**Endpoints**:
+
+
+
+**Solution**:```| **Backend** | Go (Gin), Python (FastAPI) | REST APIs, business logic |  --namespace custom-metrics \
+
+```bash
+
+# 1. Verify VPN connectionGET    /api/v1/metrics
+
+ping 10.7.254.20
+
+POST   /api/v1/metrics| **Data Collection** | OTEL Agent, OTEL Gateway | Metrics aggregation and forwarding |  --create-namespace \
+
+# 2. If ping fails:
+
+# - Disconnect and reconnect to VPNGET    /api/v1/teams
+
+# - Verify "New Jersey VPN" profile is selected
+
+# - Check VPN client logsGET    /api/v1/projects| **Storage** | Prometheus, PostgreSQL 15 | Time series + relational data |  --set deployPrometheus=false \
+
+# - Contact IT support if issues persist
+
+```
+
+# 3. Check if VPN profile is active
+
+# Look for "Connected" status in Cisco AnyConnect| **Visualization** | Grafana, Custom Dashboards | Metrics visualization |  --set deployGrafana=false \
+
+```
+
+### MCP Query (30082)
+
+### Services Not Accessible
+
+**Tech**: Python + FastAPI, React| **AI/ML** | Scikit-learn, Prophet, MCP | Anomaly detection, AI integration |  --set existingPrometheus.enabled=true \
+
+**Problem**: HTTP timeout or connection refused
+
+
+
+**Solution**:
+
+```bash**Endpoints**:| **Infrastructure** | Kubernetes, Docker | Container orchestration |  --set existingPrometheus.service.name=prometheus-server \
+
+# Check if services are running
+
+kubectl get pods -n platform-services```
+
+
+
+# Check service endpointsPOST /api/v1/mcp  --set existingPrometheus.service.namespace=monitoring \
+
+kubectl get svc -n platform-services
+
+GET  /api/v1/mcp/info
+
+# Verify NodePort services
+
+kubectl get svc -n platform-services | grep NodePortPOST /api/v1/query---  --set existingGrafana.enabled=true \
+
+```
+
+POST /api/v1/anomaly/detect
+
+### Pods Not Starting
+
+```  --set existingGrafana.service.name=grafana \
+
+**Problem**: Pods in ImagePullBackOff or CrashLoopBackOff
+
+
+
+**Solution**:
+
+```bash---## ✨ Features  --set existingGrafana.service.namespace=monitoring
+
+# Check pod events
+
+kubectl describe pod <pod-name> -n platform-services
+
+
+
+# For ImagePullBackOff - rebuild images## 📦 Deployment```
+
+./scripts/deployment/rebuild-all-services.sh
+
+
+
+# For CrashLoopBackOff - check logs
+
+kubectl logs <pod-name> -n platform-services --previous### Rebuild All Services### 🏠 Home Service
+
+```
+
+
+
+### Authentication Issues
+
+```bash- 🔐 **JWT Authentication** - Secure token-based auth## 🔧 Platform Service - Local Development
+
+**Problem**: Cannot login to home service
+
+./scripts/deployment/rebuild-all-services.sh
+
+**Solution**:
+
+1. Clear browser cache and cookies```- 🎨 **Service Catalog** - Central service discovery
+
+2. Try default credentials: `admin` / `admin`
+
+3. Check if home-service pod is running
+
+4. Verify JWT secret is configured
+
+### Cleanup & Restart- 📊 **System Diagram** - Interactive architecture visualization### Using Docker Compose
+
+---
+
+
+
+## 📂 Repository Structure
+
+```bash- 🚀 **Rocket-themed UI** - Modern, responsive design
+
+```
+
+observe-simple/./scripts/maintenance/cleanup-and-restart.sh
+
+├── README.md                          # This file
+
+├── platform-service-v2/               # Main services directory``````bash
+
+│   ├── svcs/
+
+│   │   ├── home-service/              # Home service (Go + React)
+
+│   │   ├── smart-observe-service/     # Smart Observe (Go + React)
+
+│   │   └── mcp-query-service/         # MCP Query (Python + React)### Test Services### 📊 Smart Observe Servicecd platform-service
+
+│   ├── k8s/                           # Kubernetes manifests
+
+│   └── docker-compose.yml             # Local development
+
+├── scripts/                           # Operational scripts
+
+│   ├── deployment/                    # Deployment scripts```bash- 📝 **Metrics Onboarding** - Guided metric registration
+
+│   │   └── rebuild-all-services.sh
+
+│   ├── maintenance/                   # Maintenance scripts./scripts/testing/test-services.sh
+
+│   │   └── cleanup-and-restart.sh
+
+│   ├── testing/                       # Testing scripts```- 💰 **Cost Estimation** - Real-time observability cost calculation# Build and start services
+
+│   │   └── test-services.sh
+
+│   └── development/                   # Development scripts
+
+│       └── dev-setup.sh
+
+├── helm/                              # Helm chart---- 👥 **Team Management** - Multi-tenant organizationdocker-compose up --build
+
+└── configs/                           # Configuration files
+
+```
+
+
+
+---## 🔧 Operations- 🏷️ **Tagging & Metadata** - Rich metric classification
+
+
+
+## 📄 License
+
+
+
+MIT License### Monitoring- ⚖️ **Approval Workflow** - Controlled metric lifecycle# Access the application
+
+
+
+---
+
+
+
+## 📞 Support```bash- 🔍 **Discovery** - Automatic Prometheus metric discovery# Frontend: http://localhost:3000
+
+
+
+- **Platform Issues**: [GitHub Issues](https://github.com/ag9ggaurav/observer-simple/issues)# Pod status
+
+- **VPN Access**: Contact IT Support
+
+- **General Questions**: Team Slack Channelkubectl get pods -n platform-services# Backend API: http://localhost:8080
+
+
+
+---
+
+
+
+**Built with ❤️ by the Gruve Team** 🚀# Logs### 🤖 MCP Query Service```
+
 
 kubectl logs -l app=home-service -n platform-services --tail=100
 
