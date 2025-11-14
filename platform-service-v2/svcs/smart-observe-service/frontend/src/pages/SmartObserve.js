@@ -121,15 +121,6 @@ function SmartObserve() {
               setLoading(true);
               fetchMetricsStats();
             }}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: '#0066CC',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '14px'
-            }}
           >
             🔄 Refresh
           </button>
