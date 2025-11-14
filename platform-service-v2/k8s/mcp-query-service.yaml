@@ -89,6 +89,7 @@ spec:
             secretKeyRef:
               name: mcp-gmail-config
               key: EMAIL_PROVIDER
+              optional: true
         - name: GMAIL_ADDRESS
           valueFrom:
             secretKeyRef:
@@ -99,6 +100,19 @@ spec:
             secretKeyRef:
               name: mcp-gmail-config
               key: GMAIL_APP_PASSWORD
+              optional: true
+        - name: SMTP_SERVER
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: SMTP_SERVER
+              optional: true
+        - name: SMTP_PORT
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: SMTP_PORT
+              optional: true
         resources:
           requests:
             memory: "128Mi"
