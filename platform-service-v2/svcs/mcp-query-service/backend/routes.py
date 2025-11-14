@@ -13,6 +13,8 @@ from .models.alert_manager import AlertManager
 from .models.anomaly_detector import AnomalyDetector
 from .clients.prometheus_client import PrometheusClient
 from .clients.llm_client import LLMClient
+from .mcp.protocol import MCPRequest, MCPResponse
+from .mcp.server import ObservabilityMCPServer
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +34,9 @@ if settings.llm_enabled:
     except Exception as e:
         logger.warning(f"⚠️ LLM client initialization failed: {e}. Natural language queries will be disabled.")
 anomaly_detector = AnomalyDetector()
+
+# MCP Server will be initialized with alert_manager
+mcp_server: Optional[ObservabilityMCPServer] = None
 
 
 # Request/Response Models
@@ -419,3 +424,100 @@ async def get_all_alert_history(limit: int = 100, db: Session = Depends(get_db))
     except Exception as e:
         logger.error(f"Get all history error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ============================================================================
+# Model Context Protocol (MCP) Endpoints
+# ============================================================================
+
+@router.post("/mcp", response_model=MCPResponse)
+async def mcp_endpoint(request: MCPRequest, db: Session = Depends(get_db)):
+    """
+    Model Context Protocol (MCP) endpoint
+    
+    Implements Anthropic's MCP specification for AI assistant integration.
+    Supports JSON-RPC 2.0 protocol with methods:
+    - initialize: Initialize MCP session
+    - resources/list: List available resources (metrics, alerts)
+    - resources/read: Read resource content
+    - tools/list: List available tools
+    - tools/call: Execute tools (query, detect anomalies, create alerts)
+    
+    Example MCP request:
+    ```json
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {}
+    }
+    ```
+    """
+    global mcp_server
+    
+    try:
+        # Initialize MCP server if needed
+        if mcp_server is None:
+            alert_manager = AlertManager(db, prom_client)
+            mcp_server = ObservabilityMCPServer(
+                prom_client=prom_client,
+                anomaly_detector=anomaly_detector,
+                alert_manager=alert_manager
+            )
+            logger.info("✅ MCP server initialized")
+        
+        # Handle MCP request
+        response = await mcp_server.handle_request(request)
+        return response
+    
+    except Exception as e:
+        logger.error(f"MCP endpoint error: {e}", exc_info=True)
+        return MCPResponse(
+            id=request.id,
+            error={
+                "code": -32603,
+                "message": f"Internal error: {str(e)}"
+            }
+        )
+
+
+@router.get("/mcp/info")
+async def mcp_info():
+    """
+    Get MCP server information
+    
+    Returns server capabilities, version, and available resources/tools.
+    This endpoint helps clients discover what the MCP server can do.
+    """
+    return {
+        "name": "observability-mcp-server",
+        "version": "1.0.0",
+        "protocol": "Model Context Protocol (MCP)",
+        "specification": "https://spec.modelcontextprotocol.io/",
+        "capabilities": {
+            "resources": {
+                "description": "Prometheus metrics, alerts, anomaly detection results",
+                "listChanged": True
+            },
+            "tools": {
+                "description": "Query metrics, detect anomalies, manage alerts",
+                "listChanged": True
+            }
+        },
+        "endpoints": {
+            "mcp": "/api/v1/mcp",
+            "info": "/api/v1/mcp/info"
+        },
+        "tools": [
+            "query_metrics",
+            "detect_anomalies",
+            "create_alert",
+            "list_alerts",
+            "check_alert"
+        ],
+        "resources": [
+            "resource://metrics/catalog",
+            "resource://metrics/{name}",
+            "resource://alerts/active"
+        ]
+    }

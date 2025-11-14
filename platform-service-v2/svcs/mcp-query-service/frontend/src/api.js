@@ -81,4 +81,42 @@ export const getAlertHistory = (alertId = null, limit = 50) => {
   return api.get('/alerts/history/all', { params: { limit } });
 };
 
+// MCP (Model Context Protocol) API
+export const getMCPInfo = () => api.get('/mcp/info');
+
+export const listMCPResources = () => 
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'resources/list',
+    params: {}
+  });
+
+export const readMCPResource = (uri) =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'resources/read',
+    params: { uri }
+  });
+
+export const listMCPTools = () =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'tools/list',
+    params: {}
+  });
+
+export const callMCPTool = (toolName, toolArguments) =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'tools/call',
+    params: {
+      name: toolName,
+      arguments: toolArguments
+    }
+  });
+
 export default api;

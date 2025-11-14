@@ -4,6 +4,7 @@ import Header from './components/Header';
 import QueryInterface from './pages/QueryInterface';
 import AnomalyDashboard from './pages/AnomalyDashboard';
 import AlertManager from './pages/AlertManager';
+import MCPTools from './pages/MCPTools';
 import './App.css';
 
 function TabNavigation() {
@@ -12,7 +13,8 @@ function TabNavigation() {
   const tabs = [
     { path: '/', label: '🔍 Query Interface', exact: true },
     { path: '/anomaly', label: '📊 Anomaly Detection' },
-    { path: '/alerts', label: '🚨 Alert Manager' }
+    { path: '/alerts', label: '🚨 Alert Manager' },
+    { path: '/mcp', label: '🤖 MCP Tools' }
   ];
 
   const isActive = (tab) => {
@@ -86,6 +88,7 @@ function App() {
             <Route path="/" element={<QueryInterface />} />
             <Route path="/anomaly" element={<AnomalyDashboard />} />
             <Route path="/alerts" element={<AlertManager />} />
+            <Route path="/mcp" element={<MCPTools />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
