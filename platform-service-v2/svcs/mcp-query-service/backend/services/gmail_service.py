@@ -7,6 +7,7 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from typing import List
 import logging
+import threading
 
 logger = logging.getLogger(__name__)
 
@@ -53,8 +54,8 @@ class GmailEmailService:
             html_part = MIMEText(body_html, 'html')
             message.attach(html_part)
             
-            # Connect to Gmail SMTP server
-            with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+            # Connect to Gmail SMTP server with timeout
+            with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=10) as server:
                 server.starttls()  # Secure connection
                 server.login(self.sender_email, self.app_password)
                 server.send_message(message)

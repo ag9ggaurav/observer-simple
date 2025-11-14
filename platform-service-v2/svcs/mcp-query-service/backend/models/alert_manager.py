@@ -208,7 +208,7 @@ class AlertManager:
                 
                 logger.warning(f"🔔 Alert triggered: {alert.name} (value: {current_value})")
                 
-                # Send email notification
+                # Send email notification (in background to avoid blocking)
                 if self.email_service and alert.notification_channels:
                     try:
                         # Filter valid email addresses
@@ -218,22 +218,35 @@ class AlertManager:
                         ]
                         
                         if email_recipients:
-                            email_sent = self.email_service.send_alert_email(
-                                alert_name=alert.name,
-                                metric=alert.metric,
-                                current_value=current_value,
-                                threshold=condition.get("value"),
-                                operator=condition.get("operator", ">"),
-                                severity=alert.severity,
-                                timestamp=alert.triggered_at.isoformat() if alert.triggered_at else datetime.now().isoformat(),
-                                recipients=email_recipients,
-                                dashboard_url="http://10.7.254.20:30082/alerts"
-                            )
+                            # Send email in background thread to avoid blocking
+                            import threading
                             
-                            if email_sent:
-                                logger.info(f"📧 Alert email sent to {len(email_recipients)} recipient(s)")
-                            else:
-                                logger.error(f"❌ Failed to send alert email")
+                            def send_email_background():
+                                try:
+                                    email_sent = self.email_service.send_alert_email(
+                                        alert_name=alert.name,
+                                        metric=alert.metric,
+                                        current_value=current_value,
+                                        threshold=condition.get("value"),
+                                        operator=condition.get("operator", ">"),
+                                        severity=alert.severity,
+                                        timestamp=alert.triggered_at.isoformat() if alert.triggered_at else datetime.now().isoformat(),
+                                        recipients=email_recipients,
+                                        dashboard_url="http://10.7.254.20:30082/alerts"
+                                    )
+                                    
+                                    if email_sent:
+                                        logger.info(f"📧 Alert email sent to {len(email_recipients)} recipient(s)")
+                                    else:
+                                        logger.error(f"❌ Failed to send alert email")
+                                except Exception as e:
+                                    logger.error(f"❌ Email notification error in background: {e}")
+                            
+                            # Start background thread
+                            email_thread = threading.Thread(target=send_email_background, daemon=True)
+                            email_thread.start()
+                            logger.info(f"📧 Sending alert email to {len(email_recipients)} recipient(s) in background...")
+                            
                     except Exception as e:
                         logger.error(f"❌ Email notification error: {e}")
             

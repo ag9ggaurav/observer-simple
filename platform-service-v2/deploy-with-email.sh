@@ -25,7 +25,17 @@ echo "✅ Gmail secret created/updated"
 echo ""
 echo "🔨 Step 2: Building MCP Query Service image..."
 cd svcs/mcp-query-service
-nerdctl build -t mcp-query-service:latest .
+
+# Try nerdctl with sudo, fallback to docker if needed
+if command -v nerdctl &> /dev/null; then
+    sudo nerdctl build -t mcp-query-service:latest .
+elif command -v docker &> /dev/null; then
+    sudo docker build -t mcp-query-service:latest .
+else
+    echo "❌ Neither nerdctl nor docker found"
+    exit 1
+fi
+
 echo "✅ Image built successfully"
 
 # Step 3: Apply Kubernetes deployment
