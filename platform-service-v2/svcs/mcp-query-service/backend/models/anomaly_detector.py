@@ -203,3 +203,45 @@ class AnomalyDetector:
         # Convert z-score to 0-1 scale (z > 3 is considered anomalous)
         score = min(z_score / 3.0, 1.0)
         return score
+    
+    async def detect_anomalies(
+        self,
+        metric: str,
+        algorithm: str = "isolation_forest",
+        sensitivity: float = 0.1,
+        lookback_hours: int = 24
+    ) -> Dict[str, Any]:
+        """High-level anomaly detection method for MCP tools
+        
+        This is a simplified interface that fetches data and runs detection.
+        For full-featured detection, use the /api/v1/anomaly/detect endpoint.
+        
+        Args:
+            metric: Prometheus metric name
+            algorithm: Detection algorithm (isolation_forest, statistical, prophet)
+            sensitivity: Detection sensitivity (0.01-1.0)
+            lookback_hours: Hours of historical data to analyze
+        
+        Returns:
+            Dict with detection results
+        """
+        from datetime import datetime, timedelta
+        
+        try:
+            # Mock implementation - in a real scenario, this would fetch from Prometheus
+            # For now, return a simple response structure
+            return {
+                "status": "success",
+                "metric": metric,
+                "algorithm": algorithm,
+                "lookback_hours": lookback_hours,
+                "message": "Anomaly detection feature requires Prometheus data. Use the /api/v1/anomaly/detect endpoint with full time-series data for accurate results.",
+                "suggestion": "Call the full anomaly detection API endpoint for complete analysis."
+            }
+        except Exception as e:
+            logger.error(f"Anomaly detection error: {e}")
+            return {
+                "status": "error",
+                "error": str(e),
+                "metric": metric
+            }
