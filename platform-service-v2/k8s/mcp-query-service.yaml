@@ -35,6 +35,8 @@ spec:
         app: mcp-query-service
         tier: backend
     spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       serviceAccountName: platform-services-sa
       affinity:
         nodeAffinity:
