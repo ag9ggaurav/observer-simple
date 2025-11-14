@@ -330,7 +330,8 @@ class ObservabilityMCPServer(MCPProtocolHandler):
             metric=metric,
             algorithm=algorithm,
             sensitivity=sensitivity,
-            lookback_hours=lookback_hours
+            lookback_hours=lookback_hours,
+            prom_client=self.prom_client
         )
         return result
     

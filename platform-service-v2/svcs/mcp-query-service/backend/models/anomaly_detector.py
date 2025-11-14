@@ -209,18 +209,19 @@ class AnomalyDetector:
         metric: str,
         algorithm: str = "isolation_forest",
         sensitivity: float = 0.1,
-        lookback_hours: int = 24
+        lookback_hours: int = 24,
+        prom_client = None
     ) -> Dict[str, Any]:
         """High-level anomaly detection method for MCP tools
         
-        This is a simplified interface that fetches data and runs detection.
-        For full-featured detection, use the /api/v1/anomaly/detect endpoint.
+        Fetches data from Prometheus and runs anomaly detection.
         
         Args:
             metric: Prometheus metric name
             algorithm: Detection algorithm (isolation_forest, statistical, prophet)
             sensitivity: Detection sensitivity (0.01-1.0)
             lookback_hours: Hours of historical data to analyze
+            prom_client: PrometheusClient instance for fetching data
         
         Returns:
             Dict with detection results
@@ -228,16 +229,96 @@ class AnomalyDetector:
         from datetime import datetime, timedelta
         
         try:
-            # Mock implementation - in a real scenario, this would fetch from Prometheus
-            # For now, return a simple response structure
+            if not prom_client:
+                return {
+                    "status": "error",
+                    "error": "Prometheus client not provided. Cannot fetch metrics data.",
+                    "metric": metric
+                }
+            
+            # Calculate time range
+            end_time = datetime.now()
+            start_time = end_time - timedelta(hours=lookback_hours)
+            
+            # Fetch data from Prometheus
+            result = await prom_client.query_range(
+                query=metric,
+                start_time=start_time,
+                end_time=end_time,
+                step="1m"
+            )
+            
+            if result.get("status") != "success" or not result.get("data"):
+                return {
+                    "status": "error",
+                    "error": "No data found for metric",
+                    "metric": metric
+                }
+            
+            # Convert to DataFrame
+            records = []
+            for series in result["data"]:
+                for timestamp, value in series.get('values', []):
+                    try:
+                        records.append({
+                            'timestamp': datetime.fromtimestamp(timestamp),
+                            'value': float(value)
+                        })
+                    except (ValueError, TypeError):
+                        continue
+            
+            if not records:
+                return {
+                    "status": "error",
+                    "error": "No valid data points found",
+                    "metric": metric
+                }
+            
+            df = pd.DataFrame(records)
+            df = df.sort_values('timestamp').reset_index(drop=True)
+            
+            # Run appropriate algorithm
+            if algorithm == "isolation_forest":
+                anomalies, scores, model_info = await self.detect_isolation_forest(
+                    df, contamination=sensitivity
+                )
+            elif algorithm == "statistical":
+                anomalies, scores, model_info = await self.detect_statistical(
+                    df, std_threshold=3.0 / sensitivity
+                )
+            elif algorithm == "prophet":
+                anomalies, forecast, model_info = await self.detect_prophet(
+                    df, threshold=1 - sensitivity
+                )
+                scores = np.zeros(len(df))
+            else:
+                return {
+                    "status": "error",
+                    "error": f"Unknown algorithm: {algorithm}",
+                    "metric": metric
+                }
+            
+            # Format results (limit to top 10 anomalies)
+            anomaly_points = []
+            for idx in anomalies[:10]:
+                anomaly_points.append({
+                    "timestamp": df.iloc[idx]['timestamp'].isoformat(),
+                    "value": float(df.iloc[idx]['value']),
+                    "score": float(scores[idx]) if len(scores) > idx else 0.0
+                })
+            
             return {
                 "status": "success",
                 "metric": metric,
                 "algorithm": algorithm,
                 "lookback_hours": lookback_hours,
-                "message": "Anomaly detection feature requires Prometheus data. Use the /api/v1/anomaly/detect endpoint with full time-series data for accurate results.",
-                "suggestion": "Call the full anomaly detection API endpoint for complete analysis."
+                "total_points": len(df),
+                "anomalies_found": len(anomalies),
+                "anomaly_percentage": round(len(anomalies) / len(df) * 100, 2),
+                "anomaly_points": anomaly_points,
+                "model_info": model_info
             }
+            
         except Exception as e:
             logger.error(f"Anomaly detection error: {e}")
             return {
