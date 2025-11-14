@@ -19,13 +19,16 @@ class AlertManager:
         
         # Initialize email service if enabled
         self.email_service = None
-        if settings.email_enabled and settings.gmail_address and settings.gmail_app_password:
+        if settings.email_enabled and settings.gmail_address:
             try:
                 self.email_service = GmailEmailService(
                     sender_email=settings.gmail_address,
-                    app_password=settings.gmail_app_password
+                    app_password=settings.gmail_app_password,
+                    smtp_server=settings.smtp_server,
+                    smtp_port=settings.smtp_port
                 )
-                logger.info(f"✅ Email service initialized: {settings.gmail_address}")
+                server_info = settings.smtp_server or "smtp.gmail.com"
+                logger.info(f"✅ Email service initialized: {settings.gmail_address} via {server_info}:{settings.smtp_port}")
             except Exception as e:
                 logger.error(f"❌ Failed to initialize email service: {e}")
                 self.email_service = None

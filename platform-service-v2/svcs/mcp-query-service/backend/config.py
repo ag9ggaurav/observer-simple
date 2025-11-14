@@ -38,9 +38,11 @@ class Settings(BaseSettings):
     
     # Email Configuration
     email_enabled: bool = os.getenv("EMAIL_ENABLED", "false").lower() == "true"
-    email_provider: str = os.getenv("EMAIL_PROVIDER", "gmail")
+    email_provider: str = os.getenv("EMAIL_PROVIDER", "gmail")  # "gmail" or "local"
     gmail_address: Optional[str] = os.getenv("GMAIL_ADDRESS")
     gmail_app_password: Optional[str] = os.getenv("GMAIL_APP_PASSWORD")
+    smtp_server: Optional[str] = os.getenv("SMTP_SERVER")  # e.g., "localhost" for local relay
+    smtp_port: int = int(os.getenv("SMTP_PORT", "587"))  # 25 for local, 587 for Gmail
     
     class Config:
         env_file = ".env"

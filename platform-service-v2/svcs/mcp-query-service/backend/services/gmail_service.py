@@ -13,18 +13,21 @@ logger = logging.getLogger(__name__)
 
 
 class GmailEmailService:
-    def __init__(self, sender_email: str, app_password: str):
+    def __init__(self, sender_email: str, app_password: str = None, smtp_server: str = None, smtp_port: int = None):
         """
-        Initialize Gmail SMTP client
+        Initialize SMTP email client
         
         Args:
-            sender_email: Your Gmail address (e.g., alerts@gmail.com)
-            app_password: Gmail App Password (16-char code from Google)
+            sender_email: Your email address (e.g., alerts@gmail.com)
+            app_password: Email password or Gmail App Password (optional for local relay)
+            smtp_server: SMTP server hostname (default: smtp.gmail.com)
+            smtp_port: SMTP port (default: 587 for Gmail, 25 for local relay)
         """
         self.sender_email = sender_email
         self.app_password = app_password
-        self.smtp_server = "smtp.gmail.com"
-        self.smtp_port = 587
+        self.smtp_server = smtp_server or "smtp.gmail.com"
+        self.smtp_port = smtp_port or 587
+        self.use_auth = app_password is not None
     
     def send_email(
         self,
@@ -58,13 +61,18 @@ class GmailEmailService:
             message.attach(html_part)
             logger.info(f"📄 HTML body attached to message")
             
-            # Connect to Gmail SMTP server with timeout
+            # Connect to SMTP server with timeout
             logger.info(f"🔌 Connecting to {self.smtp_server}:{self.smtp_port} (timeout: 10s)...")
             with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=10) as server:
-                logger.info(f"🔐 Starting TLS...")
-                server.starttls()  # Secure connection
-                logger.info(f"🔑 Logging in as {self.sender_email}...")
-                server.login(self.sender_email, self.app_password)
+                # Only use TLS and auth for external SMTP (Gmail)
+                if self.use_auth and self.smtp_port != 25:
+                    logger.info(f"🔐 Starting TLS...")
+                    server.starttls()  # Secure connection
+                    logger.info(f"🔑 Logging in as {self.sender_email}...")
+                    server.login(self.sender_email, self.app_password)
+                else:
+                    logger.info(f"📧 Using local relay (no auth required)")
+                    
                 logger.info(f"📤 Sending message...")
                 server.send_message(message)
             
