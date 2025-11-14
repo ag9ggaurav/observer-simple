@@ -8,9 +8,9 @@ data:
   PORT: "8082"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
-  # LLM Configuration - defaulted to cluster-hosted vLLM (Qwen 7B)
+  # LLM Configuration - defaulted to cluster-hosted vLLM (Qwen 7B CPU deployment)
   LLM_ENABLED: "true"
-  LLM_BASE_URL: "http://vllm-service.llm-services.svc.cluster.local:8000/v1"
+  LLM_BASE_URL: "http://vllm-qwen-service.llm-services.svc.cluster.local:8000/v1"
   LLM_MODEL: "Qwen/Qwen2.5-Coder-7B-Instruct"
   OPENAI_API_KEY: "EMPTY"
 ---
