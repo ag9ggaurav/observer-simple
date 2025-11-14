@@ -41,9 +41,8 @@ class ObservabilityMCPServer(MCPProtocolHandler):
         - Anomaly detection results
         """
         try:
-            # Get Prometheus metrics
-            metrics_result = await self.prom_client.list_metrics()
-            metrics = metrics_result.get("data", [])
+            # Get Prometheus metrics (using __name__ label to get all metric names)
+            metrics = await self.prom_client.get_label_values("__name__")
             
             resources = []
             
@@ -94,8 +93,7 @@ class ObservabilityMCPServer(MCPProtocolHandler):
         try:
             if uri == "resource://metrics/catalog":
                 # Return full metrics catalog
-                result = await self.prom_client.list_metrics()
-                metrics = result.get("data", [])
+                metrics = await self.prom_client.get_label_values("__name__")
                 
                 return {
                     "contents": [{
