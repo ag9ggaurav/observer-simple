@@ -37,15 +37,15 @@ echo ""
 echo "📦 Checking containerd containers..."
 crictl ps -a | grep -E 'home-service|smart-observe|mcp-query' || echo "No old containerd containers found"
 
-# Clean up old containerd containers
+# Clean up containerd containers using crictl (requires sudo)
 echo ""
-echo "🗑️  Cleaning old containerd containers..."
-crictl ps -a | grep -E 'home-service|smart-observe|mcp-query' | awk '{print $1}' | xargs -r crictl rm || true
+echo "� Cleaning up containerd containers..."
+sudo crictl ps -a | grep -E 'home-service|smart-observe|mcp-query' | awk '{print $1}' | xargs -r sudo crictl rm || true
 
-# Clean up old containerd images
+# Clean up containerd images
 echo ""
-echo "🖼️  Cleaning old containerd images..."
-crictl images | grep -E 'home-service|smart-observe|mcp-query' | awk '{print $3}' | xargs -r crictl rmi || true
+echo "�️  Removing containerd images..."
+sudo crictl images | grep -E 'home-service|smart-observe|mcp-query' | awk '{print $3}' | xargs -r sudo crictl rmi || true
 
 # Restart all deployments
 echo ""
