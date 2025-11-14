@@ -67,7 +67,7 @@ func main() {
 	router.StaticFile("/gruve-logo.svg", "./frontend/build/gruve-logo.svg")
 	router.StaticFile("/manifest.json", "./frontend/build/manifest.json")
 	router.StaticFile("/robots.txt", "./frontend/build/robots.txt")
-	
+
 	// Serve index.html for root and handle SPA routing
 	router.GET("/", func(c *gin.Context) {
 		c.File("./frontend/build/index.html")
