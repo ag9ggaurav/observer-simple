@@ -7,12 +7,12 @@ echo "================================================"
 # Check current pod status
 echo ""
 echo "📊 Current pod status:"
-kubectl get pods -n observe-system
+kubectl get pods -n platform-services
 
 # Force delete all pods to ensure fresh start
 echo ""
-echo "🗑️  Force deleting all pods in observe-system namespace..."
-kubectl delete pods --all -n observe-system --force --grace-period=0
+echo "🗑️  Force deleting all pods in platform-services namespace..."
+kubectl delete pods --all -n platform-services --force --grace-period=0
 
 echo "⏳ Waiting 10 seconds for pods to terminate..."
 sleep 10
@@ -50,28 +50,28 @@ crictl images | grep -E 'home-service|smart-observe|mcp-query' | awk '{print $3}
 # Restart all deployments
 echo ""
 echo "♻️  Restarting all deployments..."
-kubectl rollout restart deployment/home-service -n observe-system
-kubectl rollout restart deployment/smart-observe-service -n observe-system
-kubectl rollout restart deployment/mcp-query-service -n observe-system
-kubectl rollout restart deployment/grafana -n observe-system
+kubectl rollout restart deployment/home-service -n platform-services
+kubectl rollout restart deployment/smart-observe-service -n platform-services
+kubectl rollout restart deployment/mcp-query-service -n platform-services
+kubectl rollout restart deployment/grafana -n platform-services
 
 # Wait for deployments to be ready
 echo ""
 echo "⏳ Waiting for all pods to be ready (timeout: 180s)..."
-kubectl wait --for=condition=ready pod -l app=home-service -n observe-system --timeout=180s || echo "⚠️  home-service timeout"
-kubectl wait --for=condition=ready pod -l app=smart-observe-service -n observe-system --timeout=180s || echo "⚠️  smart-observe timeout"
-kubectl wait --for=condition=ready pod -l app=mcp-query-service -n observe-system --timeout=180s || echo "⚠️  mcp-query timeout"
-kubectl wait --for=condition=ready pod -l app=grafana -n observe-system --timeout=180s || echo "⚠️  grafana timeout"
+kubectl wait --for=condition=ready pod -l app=home-service -n platform-services --timeout=180s || echo "⚠️  home-service timeout"
+kubectl wait --for=condition=ready pod -l app=smart-observe-service -n platform-services --timeout=180s || echo "⚠️  smart-observe timeout"
+kubectl wait --for=condition=ready pod -l app=mcp-query-service -n platform-services --timeout=180s || echo "⚠️  mcp-query timeout"
+kubectl wait --for=condition=ready pod -l app=grafana -n platform-services --timeout=180s || echo "⚠️  grafana timeout"
 
 # Show final pod status
 echo ""
 echo "📊 Final pod status:"
-kubectl get pods -n observe-system -o wide
+kubectl get pods -n platform-services -o wide
 
 # Show pod events for any issues
 echo ""
 echo "📋 Recent pod events:"
-kubectl get events -n observe-system --sort-by='.lastTimestamp' | tail -20
+kubectl get events -n platform-services --sort-by='.lastTimestamp' | tail -20
 
 # Test services
 echo ""
@@ -106,6 +106,6 @@ echo "================================================"
 echo "✅ Cleanup and restart complete!"
 echo ""
 echo "If services are still not loading, check logs:"
-echo "  kubectl logs -l app=home-service -n observe-system --tail=50"
-echo "  kubectl logs -l app=smart-observe-service -n observe-system --tail=50"
-echo "  kubectl logs -l app=mcp-query-service -n observe-system --tail=50"
+echo "  kubectl logs -l app=home-service -n platform-services --tail=50"
+echo "  kubectl logs -l app=smart-observe-service -n platform-services --tail=50"
+echo "  kubectl logs -l app=mcp-query-service -n platform-services --tail=50"
