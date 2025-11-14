@@ -7,6 +7,9 @@ data:
   JWT_SECRET: "your-secret-key-change-in-production"
   PORT: "8080"
   ENVIRONMENT: "kubernetes"
+  SMART_OBSERVE_URL: "http://10.7.254.20:30081"
+  GRAFANA_URL: "http://10.7.254.20:30300"
+  MCP_QUERY_URL: "http://10.7.254.20:30082"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -27,6 +30,7 @@ spec:
         app: home-service
         tier: backend
     spec:
+      serviceAccountName: platform-services-sa
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -58,6 +62,21 @@ spec:
             configMapKeyRef:
               name: home-service-config
               key: ENVIRONMENT
+        - name: SMART_OBSERVE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: home-service-config
+              key: SMART_OBSERVE_URL
+        - name: GRAFANA_URL
+          valueFrom:
+            configMapKeyRef:
+              name: home-service-config
+              key: GRAFANA_URL
+        - name: MCP_QUERY_URL
+          valueFrom:
+            configMapKeyRef:
+              name: home-service-config
+              key: MCP_QUERY_URL
         resources:
           requests:
             memory: "128Mi"

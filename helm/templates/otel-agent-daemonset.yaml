@@ -35,6 +35,10 @@ spec:
         env:
         - name: GOMEMLIMIT
           value: "400MiB"
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
         resources:
           limits:
             cpu: {{ .Values.otelAgent.resources.limits.cpu }}
@@ -66,5 +70,6 @@ spec:
         effect: NoSchedule
       - key: node-role.kubernetes.io/control-plane
         effect: NoSchedule
-      hostNetwork: false
-      dnsPolicy: ClusterFirst
+      # Enable hostNetwork to access DCGM exporter on localhost:9400
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet

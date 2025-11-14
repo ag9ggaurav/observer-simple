@@ -92,7 +92,7 @@ function MetricsList() {
 
   return (
     <div className="container" style={{ paddingTop: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-      <button className="back-button" onClick={() => navigate('/smart-observe')}>
+      <button className="back-button" onClick={() => navigate('/')}>
         ← Back to Smart Observe
       </button>
 
@@ -107,7 +107,7 @@ function MetricsList() {
           >
             {syncing ? '⏳ Syncing...' : '🔄 Sync All Active'}
           </button>
-          <button onClick={() => navigate('/smart-observe/onboard')} className="btn btn-success">
+          <button onClick={() => navigate('/metrics-onboarding')} className="btn btn-success">
             ✨ New Metric
           </button>
         </div>

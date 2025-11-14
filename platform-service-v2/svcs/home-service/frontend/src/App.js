@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import ServiceCatalog from './pages/ServiceCatalog';
+import SystemDiagram from './pages/SystemDiagram';
 
 function App() {
   const isAuthenticated = () => {
@@ -18,6 +19,11 @@ function App() {
             element={
               isAuthenticated() ? <ServiceCatalog /> : <Navigate to="/login" />
             } 
+          />
+          {/* System Diagram - accessible directly via /system-diagram */}
+          <Route 
+            path="/system-diagram" 
+            element={<SystemDiagram />} 
           />
           <Route path="/" element={<Navigate to="/services" />} />
         </Routes>

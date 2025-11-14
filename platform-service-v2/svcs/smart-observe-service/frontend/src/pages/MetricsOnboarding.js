@@ -35,17 +35,15 @@ function MetricsOnboarding() {
         getTeams(),
         getServices(),
       ]);
+      
+      console.log('Teams fetched:', teamsRes.data.teams);
+      console.log('Services fetched:', servicesRes.data.services);
+      
       setTeams(teamsRes.data.teams || []);
       setServices(servicesRes.data.services || []);
-      
-      if (teamsRes.data.teams?.length > 0) {
-        setFormData(prev => ({ ...prev, team_id: teamsRes.data.teams[0].id }));
-      }
-      if (servicesRes.data.services?.length > 0) {
-        setFormData(prev => ({ ...prev, service_id: servicesRes.data.services[0].id }));
-      }
     } catch (err) {
       console.error('Error fetching data:', err);
+      setError('Failed to load teams and services. Please refresh the page.');
     }
   };
 
@@ -106,30 +104,43 @@ function MetricsOnboarding() {
     setError('');
     setSuccess('');
     
+    console.log('Form submitted with data:', formData);
+    
     // Validate metric name before submission
     const nameError = validateMetricName(formData.name);
     if (nameError) {
       setError(nameError);
+      console.error('Validation error:', nameError);
       return;
     }
     
     setLoading(true);
 
     try {
+      console.log('Creating metric...');
       const response = await createMetric(formData);
+      console.log('Create metric response:', response);
+      
       setSuccess('Metric created successfully!');
       
       // Calculate cost
-      const costRes = await calculateCost(response.data.id);
+      const metricId = response.data.id || response.data.ID;
+      console.log('Calculating cost for metric:', metricId);
+      
+      const costRes = await calculateCost(metricId);
+      console.log('Cost calculation response:', costRes);
+      
       setCostData(costRes.data);
       setShowCost(true);
 
       // Reset form after 3 seconds
       setTimeout(() => {
-        navigate('/smart-observe/metrics');
+        navigate('/metrics-list');
       }, 3000);
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to create metric');
+      console.error('Error submitting metric:', err);
+      console.error('Error response:', err.response);
+      setError(err.response?.data?.error || err.message || 'Failed to create metric');
     } finally {
       setLoading(false);
     }
@@ -137,7 +148,7 @@ function MetricsOnboarding() {
 
   return (
     <div className="container" style={{ paddingTop: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-      <button className="back-button" onClick={() => navigate('/smart-observe')}>
+      <button className="back-button" onClick={() => navigate('/')}>
         ← Back to Smart Observe
       </button>
 
@@ -259,6 +270,7 @@ function MetricsOnboarding() {
             <div className="form-group">
               <label>Team *</label>
               <select name="team_id" value={formData.team_id} onChange={handleInputChange} required>
+                <option value="">Select team</option>
                 {teams.map(team => (
                   <option key={team.id} value={team.id}>{team.name}</option>
                 ))}
@@ -268,6 +280,7 @@ function MetricsOnboarding() {
             <div className="form-group">
               <label>Service *</label>
               <select name="service_id" value={formData.service_id} onChange={handleInputChange} required>
+                <option value="">Select service</option>
                 {services.map(service => (
                   <option key={service.id} value={service.id}>{service.name}</option>
                 ))}
@@ -278,7 +291,7 @@ function MetricsOnboarding() {
           <button type="submit" className="btn btn-success" disabled={loading} style={{ marginRight: '10px' }}>
             {loading ? 'Submitting...' : 'Submit Metric'}
           </button>
-          <button type="button" onClick={() => navigate('/metrics')} className="btn">
+          <button type="button" onClick={() => navigate('/metrics-list')} className="btn">
             Cancel
           </button>
         </form>

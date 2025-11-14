@@ -35,10 +35,88 @@ api.interceptors.response.use(
   }
 );
 
-// MCP Query API
-export const queryMetrics = (query) => api.post('/api/v1/mcp/query', { query });
-export const createThreshold = (threshold) => api.post('/api/v1/mcp/threshold', threshold);
-export const getThresholds = () => api.get('/api/v1/mcp/thresholds');
-export const checkThresholds = () => api.get('/api/v1/mcp/check');
+// Query API
+export const executeQuery = (query, timestamp = null) => 
+  api.post('/query', { query, timestamp });
+
+export const translateNaturalLanguage = (question, autoExecute = false) => 
+  api.post('/query/nl', { question, auto_execute: autoExecute });
+
+export const listMetrics = (pattern = null, limit = 500) => 
+  api.get('/metrics', { params: { pattern, limit } });
+
+export const getMetricMetadata = (metricName) => 
+  api.get(`/metrics/${metricName}/metadata`);
+
+// Anomaly Detection API
+export const detectAnomalies = (metricName, timeRange, algorithm = 'isolation_forest', sensitivity = 0.1) =>
+  api.post('/anomaly/detect', { 
+    metric_name: metricName, 
+    time_range: timeRange, 
+    algorithm, 
+    sensitivity 
+  });
+
+export const getAnomalyHistory = (metricName = null, algorithm = null, limit = 50) =>
+  api.get('/anomaly/history', { params: { metric_name: metricName, algorithm, limit } });
+
+// Alert Management API
+export const createAlert = (alert) => api.post('/alerts', alert);
+
+export const listAlerts = (status = null, severity = null) =>
+  api.get('/alerts', { params: { status, severity } });
+
+export const getAlert = (alertId) => api.get(`/alerts/${alertId}`);
+
+export const updateAlert = (alertId, updates) => api.put(`/alerts/${alertId}`, updates);
+
+export const deleteAlert = (alertId) => api.delete(`/alerts/${alertId}`);
+
+export const checkAlert = (alertId) => api.post(`/alerts/${alertId}/check`);
+
+export const getAlertHistory = (alertId = null, limit = 50) => {
+  if (alertId) {
+    return api.get(`/alerts/${alertId}/history`, { params: { limit } });
+  }
+  return api.get('/alerts/history/all', { params: { limit } });
+};
+
+// MCP (Model Context Protocol) API
+export const getMCPInfo = () => api.get('/mcp/info');
+
+export const listMCPResources = () => 
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'resources/list',
+    params: {}
+  });
+
+export const readMCPResource = (uri) =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'resources/read',
+    params: { uri }
+  });
+
+export const listMCPTools = () =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'tools/list',
+    params: {}
+  });
+
+export const callMCPTool = (toolName, toolArguments) =>
+  api.post('/mcp', {
+    jsonrpc: '2.0',
+    id: Date.now(),
+    method: 'tools/call',
+    params: {
+      name: toolName,
+      arguments: toolArguments
+    }
+  });
 
 export default api;

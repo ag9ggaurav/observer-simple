@@ -1,0 +1,33 @@
+---
+# ServiceAccount for platform services
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: platform-services-sa
+  namespace: platform-services
+---
+# Role to access ConfigMaps in custom-metrics namespace
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: configmap-manager
+  namespace: custom-metrics
+rules:
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+# RoleBinding to grant platform-services-sa access to custom-metrics ConfigMaps
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: platform-services-configmap-access
+  namespace: custom-metrics
+subjects:
+- kind: ServiceAccount
+  name: platform-services-sa
+  namespace: platform-services
+roleRef:
+  kind: Role
+  name: configmap-manager
+  apiGroup: rbac.authorization.k8s.io

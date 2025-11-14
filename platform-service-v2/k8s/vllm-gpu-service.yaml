@@ -1,0 +1,125 @@
+---
+# Create namespace first
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-services
+---
+# vLLM GPU deployment with Qwen model
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-qwen
+  namespace: llm-services
+  labels:
+    app: vllm-qwen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-qwen
+  template:
+    metadata:
+      labels:
+        app: vllm-qwen
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node-role.kubernetes.io/control-plane
+                operator: Exists
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:v0.5.4
+        args:
+        - --model
+        - "Qwen/Qwen2.5-Coder-7B-Instruct"
+        - --host
+        - "0.0.0.0"
+        - --port
+        - "8000"
+        - --dtype
+        - auto
+        - --max-model-len
+        - "4096"
+        - --gpu-memory-utilization
+        - "0.85"
+        - --tensor-parallel-size
+        - "1"
+        - --api-key
+        - "EMPTY"
+        env:
+        - name: HF_HOME
+          value: /root/.cache/huggingface
+        ports:
+        - containerPort: 8000
+          name: http
+        resources:
+          requests:
+            memory: "16Gi"
+            cpu: "4"
+            nvidia.com/gpu: "1"
+          limits:
+            memory: "32Gi"
+            cpu: "8"
+            nvidia.com/gpu: "1"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 600
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 480
+          periodSeconds: 15
+          timeoutSeconds: 10
+          failureThreshold: 5
+        volumeMounts:
+        - name: huggingface-cache
+          mountPath: /root/.cache/huggingface
+      volumes:
+      - name: huggingface-cache
+        emptyDir:
+          sizeLimit: 25Gi
+      # Tolerate GPU nodes
+      tolerations:
+      - key: nvidia.com/gpu
+        operator: Exists
+        effect: NoSchedule
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-qwen-service
+  namespace: llm-services
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8000
+    targetPort: 8000
+    name: http
+  selector:
+    app: vllm-qwen
+---
+# NodePort for external testing
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-nodeport
+  namespace: llm-services
+spec:
+  type: NodePort
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30085
+    name: http
+  selector:
+    app: vllm-qwen

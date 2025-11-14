@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"os"
 
 	"github.com/gin-gonic/gin"
 )
@@ -13,11 +14,28 @@ type Service struct {
 	Icon        string `json:"icon"`
 	Color       string `json:"color"`
 	Path        string `json:"path"`
+	URL         string `json:"url"`
 	Active      bool   `json:"active"`
 	External    bool   `json:"external,omitempty"`
 }
 
 func ListServices(c *gin.Context) {
+	// Get service URLs from environment or use defaults
+	smartObserveURL := os.Getenv("SMART_OBSERVE_URL")
+	if smartObserveURL == "" {
+		smartObserveURL = "http://localhost:3001"
+	}
+
+	grafanaURL := os.Getenv("GRAFANA_URL")
+	if grafanaURL == "" {
+		grafanaURL = "http://localhost:3000"
+	}
+
+	mcpQueryURL := os.Getenv("MCP_QUERY_URL")
+	if mcpQueryURL == "" {
+		mcpQueryURL = "http://localhost:3002"
+	}
+
 	services := []Service{
 		{
 			ID:          "smart-observe",
@@ -26,6 +44,7 @@ func ListServices(c *gin.Context) {
 			Icon:        "📊",
 			Color:       "#0066CC",
 			Path:        "/smart-observe",
+			URL:         smartObserveURL,
 			Active:      true,
 		},
 		{
@@ -35,6 +54,7 @@ func ListServices(c *gin.Context) {
 			Icon:        "📈",
 			Color:       "#FF6B00",
 			Path:        "/grafana",
+			URL:         grafanaURL,
 			Active:      true,
 			External:    true,
 		},
@@ -45,6 +65,7 @@ func ListServices(c *gin.Context) {
 			Icon:        "🤖",
 			Color:       "#9333EA",
 			Path:        "/mcp-query",
+			URL:         mcpQueryURL,
 			Active:      true,
 		},
 	}

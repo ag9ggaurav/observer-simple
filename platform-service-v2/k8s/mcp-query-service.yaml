@@ -8,6 +8,13 @@ data:
   PORT: "8082"
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
+  # LLM Configuration - Disabled by default (enable after deploying vLLM)
+  LLM_ENABLED: "false"
+  # Uncomment after deploying vLLM with GPU:
+  # LLM_ENABLED: "true"
+  # LLM_BASE_URL: "http://vllm-qwen-service.llm-services.svc.cluster.local:8000/v1"
+  # LLM_MODEL: "Qwen/Qwen2.5-Coder-7B-Instruct"
+  # OPENAI_API_KEY: "EMPTY"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -28,6 +35,9 @@ spec:
         app: mcp-query-service
         tier: backend
     spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      serviceAccountName: platform-services-sa
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -64,6 +74,45 @@ spec:
             configMapKeyRef:
               name: mcp-query-config
               key: SMART_OBSERVE_URL
+        - name: LLM_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: mcp-query-config
+              key: LLM_ENABLED
+        - name: EMAIL_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: EMAIL_ENABLED
+        - name: EMAIL_PROVIDER
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: EMAIL_PROVIDER
+              optional: true
+        - name: GMAIL_ADDRESS
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: GMAIL_ADDRESS
+        - name: GMAIL_APP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: GMAIL_APP_PASSWORD
+              optional: true
+        - name: SMTP_SERVER
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: SMTP_SERVER
+              optional: true
+        - name: SMTP_PORT
+          valueFrom:
+            secretKeyRef:
+              name: mcp-gmail-config
+              key: SMTP_PORT
+              optional: true
         resources:
           requests:
             memory: "128Mi"

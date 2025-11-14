@@ -49,11 +49,6 @@ spec:
         volumeMounts:
         - name: otel-collector-config-vol
           mountPath: /etc/otel-collector-config
-        {{- if .Values.authentication.enabled }}
-        - name: otel-auth-tokens
-          mountPath: /etc/otel/auth
-          readOnly: true
-        {{- end }}
         livenessProbe:
           httpGet:
             path: /

@@ -106,7 +106,13 @@ function SmartObserve() {
     <div className="smart-observe" style={{ paddingTop: '20px' }}>
       <div className="observe-header">
         <div>
-          <button className="back-button" onClick={() => navigate('/services')}>
+          <button className="back-button" onClick={() => {
+            const protocol = window.location.protocol;
+            const hostname = window.location.hostname;
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            window.location.href = `${protocol}//${hostname}:30080/services?token=${token}&user=${encodeURIComponent(user)}`;
+          }}>
             ← Back to Services
           </button>
           <button 
@@ -114,15 +120,6 @@ function SmartObserve() {
             onClick={() => {
               setLoading(true);
               fetchMetricsStats();
-            }}
-            style={{
-              padding: '8px 16px',
-              backgroundColor: '#0066CC',
-              color: 'white',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontSize: '14px'
             }}
           >
             🔄 Refresh
