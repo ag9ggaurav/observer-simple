@@ -44,27 +44,41 @@ class GmailEmailService:
             bool: True if email sent successfully
         """
         try:
+            logger.info(f"📧 Starting email send to {len(to_addresses)} recipient(s): {to_addresses}")
+            
             # Create message
             message = MIMEMultipart('alternative')
             message['From'] = self.sender_email
             message['To'] = ', '.join(to_addresses)
             message['Subject'] = subject
+            logger.info(f"📝 Email message created - From: {self.sender_email}, Subject: {subject}")
             
             # Attach HTML body
             html_part = MIMEText(body_html, 'html')
             message.attach(html_part)
+            logger.info(f"📄 HTML body attached to message")
             
             # Connect to Gmail SMTP server with timeout
+            logger.info(f"🔌 Connecting to {self.smtp_server}:{self.smtp_port} (timeout: 10s)...")
             with smtplib.SMTP(self.smtp_server, self.smtp_port, timeout=10) as server:
+                logger.info(f"🔐 Starting TLS...")
                 server.starttls()  # Secure connection
+                logger.info(f"🔑 Logging in as {self.sender_email}...")
                 server.login(self.sender_email, self.app_password)
+                logger.info(f"📤 Sending message...")
                 server.send_message(message)
             
             logger.info(f"✅ Email sent successfully to {', '.join(to_addresses)}")
             return True
             
+        except smtplib.SMTPAuthenticationError as e:
+            logger.error(f"❌ SMTP Authentication Error: {e} - Check Gmail app password!")
+            return False
+        except smtplib.SMTPException as e:
+            logger.error(f"❌ SMTP Error: {e}")
+            return False
         except Exception as e:
-            logger.error(f"❌ Error sending email: {e}")
+            logger.error(f"❌ Error sending email: {e}", exc_info=True)
             return False
     
     def send_alert_email(

@@ -209,7 +209,10 @@ class AlertManager:
                 logger.warning(f"🔔 Alert triggered: {alert.name} (value: {current_value})")
                 
                 # Send email notification (in background to avoid blocking)
+                logger.info(f"🔍 Email check - email_service: {self.email_service is not None}, notification_channels: {alert.notification_channels}")
+                
                 if self.email_service and alert.notification_channels:
+                    logger.info(f"✅ Email service exists and notification_channels configured")
                     try:
                         # Filter valid email addresses
                         email_recipients = [
@@ -217,12 +220,15 @@ class AlertManager:
                             if '@' in email
                         ]
                         
+                        logger.info(f"📧 Filtered email recipients: {email_recipients}")
+                        
                         if email_recipients:
                             # Send email in background thread to avoid blocking
                             import threading
                             
                             def send_email_background():
                                 try:
+                                    logger.info(f"🔄 Background thread executing, calling send_alert_email()...")
                                     email_sent = self.email_service.send_alert_email(
                                         alert_name=alert.name,
                                         metric=alert.metric,
@@ -236,19 +242,27 @@ class AlertManager:
                                     )
                                     
                                     if email_sent:
-                                        logger.info(f"📧 Alert email sent to {len(email_recipients)} recipient(s)")
+                                        logger.info(f"✅ Alert email sent successfully to {len(email_recipients)} recipient(s): {email_recipients}")
                                     else:
-                                        logger.error(f"❌ Failed to send alert email")
+                                        logger.error(f"❌ Failed to send alert email (send_alert_email returned False)")
                                 except Exception as e:
-                                    logger.error(f"❌ Email notification error in background: {e}")
+                                    logger.error(f"❌ Email notification error in background: {e}", exc_info=True)
                             
                             # Start background thread
+                            logger.info(f"🚀 Starting background thread for email sending...")
                             email_thread = threading.Thread(target=send_email_background, daemon=True)
                             email_thread.start()
-                            logger.info(f"📧 Sending alert email to {len(email_recipients)} recipient(s) in background...")
+                            logger.info(f"📧 Background thread started! Sending alert email to {len(email_recipients)} recipient(s)...")
+                        else:
+                            logger.warning(f"⚠️ No valid email recipients found after filtering")
                             
                     except Exception as e:
-                        logger.error(f"❌ Email notification error: {e}")
+                        logger.error(f"❌ Email notification error: {e}", exc_info=True)
+                else:
+                    if not self.email_service:
+                        logger.warning(f"⚠️ Email service not initialized")
+                    if not alert.notification_channels:
+                        logger.warning(f"⚠️ No notification channels configured for alert")
             
             elif not triggered and alert.status == 'triggered':
                 alert.status = 'resolved'
