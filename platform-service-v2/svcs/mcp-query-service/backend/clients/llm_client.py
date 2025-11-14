@@ -18,12 +18,16 @@ class LLMClient:
         """Initialize LLM client
         
         Args:
-            api_key: API key (use "EMPTY" for vLLM/local models)
+            api_key: API key (use "EMPTY" for vLLM/local models without auth)
             model: Model name (e.g., "gpt-4", "deepseek-coder", "llama-3.1-8b")
             base_url: Custom API endpoint (e.g., "http://vllm-service:8000/v1" for vLLM)
         """
-        # Use custom base_url if provided, otherwise use OpenAI default
-        if base_url:
+        # For vLLM without --api-key flag, don't send any API key
+        # This prevents "Incorrect API key provided" errors
+        if base_url and (api_key == "EMPTY" or not api_key):
+            self.client = openai.OpenAI(api_key="dummy-key-not-validated", base_url=base_url)
+            logger.info(f"✅ LLM client initialized with custom endpoint (no auth): {base_url}")
+        elif base_url:
             self.client = openai.OpenAI(api_key=api_key, base_url=base_url)
             logger.info(f"✅ LLM client initialized with custom endpoint: {base_url}")
         else:

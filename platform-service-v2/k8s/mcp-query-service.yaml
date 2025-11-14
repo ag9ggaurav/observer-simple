@@ -9,10 +9,11 @@ data:
   ENVIRONMENT: "kubernetes"
   SMART_OBSERVE_URL: "http://smart-observe-service:8081"
   # LLM Configuration - defaulted to cluster-hosted vLLM (Qwen 7B CPU deployment)
+  # Note: vLLM runs without --api-key flag, so OPENAI_API_KEY is ignored
   LLM_ENABLED: "true"
   LLM_BASE_URL: "http://vllm-qwen-service.llm-services.svc.cluster.local:8000/v1"
   LLM_MODEL: "Qwen/Qwen2.5-Coder-7B-Instruct"
-  OPENAI_API_KEY: "EMPTY"
+  OPENAI_API_KEY: "not-required-for-vllm"
 ---
 apiVersion: apps/v1
 kind: Deployment
